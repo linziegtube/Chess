@@ -1591,6 +1591,7 @@
           peer: null,
           conn: null,
           bc: null,
+          p2pRetryTimer: null,
           transport: '', // 'p2p' | 'relay' | 'local'
           p2pReady: false,
           errorCount: 0
@@ -3956,7 +3957,7 @@
         if (!state.mp.connected) return;
         let sentViaFastPath = false;
 
-        // 0. First-party Server WebSocket (when hosted on Render or your local server)
+        // 0. First-party Server WebSocket (when hosted on Node server)
         if (state.mp.ws && state.mp.ws.readyState === 1) {
           try {
             state.mp.ws.send(JSON.stringify(payload));
@@ -4153,6 +4154,10 @@
           clearInterval(state.mp.pollTimer);
           state.mp.pollTimer = null;
         }
+        if (state.mp.p2pRetryTimer) {
+          clearInterval(state.mp.p2pRetryTimer);
+          state.mp.p2pRetryTimer = null;
+        }
         if (state.mp.ws) {
           try { state.mp.ws.close(); } catch (e) {}
           state.mp.ws = null;
@@ -4218,7 +4223,8 @@
           config: {
             iceServers: [
               { urls: 'stun:stun.l.google.com:19302' },
-              { urls: 'stun:stun1.l.google.com:19302' }
+              { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun.cloudflare.com:3478' }
             ]
           }
         };
@@ -4226,12 +4232,22 @@
           const peer = isHost ? new window.Peer(hostPeerId, peerOpts) : new window.Peer(peerOpts);
           state.mp.peer = peer;
 
+          const tryGuestConnect = () => {
+            if (!state.mp.connected || isHost) return;
+            if (state.mp.conn && state.mp.conn.open) return;
+            try {
+              const conn = peer.connect(hostPeerId, { reliable: true });
+              if (conn) mpAttachP2PConn(conn);
+            } catch (e) {}
+          };
+
           peer.on('open', () => {
             state.mp.p2pReady = true;
             updateMpUI();
             if (!isHost) {
-              const conn = peer.connect(hostPeerId, { reliable: true });
-              if (conn) mpAttachP2PConn(conn);
+              tryGuestConnect();
+              if (state.mp.p2pRetryTimer) clearInterval(state.mp.p2pRetryTimer);
+              state.mp.p2pRetryTimer = setInterval(tryGuestConnect, 2500);
             }
           });
 
@@ -4239,8 +4255,8 @@
             mpAttachP2PConn(conn);
           });
 
-          peer.on('error', () => {
-            // Silently let HTTPS Relay fallback handle it if P2P signaling is blocked
+          peer.on('error', (err) => {
+            if (err && err.type === 'peer-unavailable') return; // Guest will retry shortly
             state.mp.p2pReady = false;
             updateMpUI();
           });
@@ -4282,48 +4298,41 @@
           }
         } catch (e) {}
 
-        // 0. First-party Server WebSocket (auto-used when deployed to Render or local Node server!)
-        let usingOwnServer = false;
-        try {
-          if (location.protocol === 'http:' || location.protocol === 'https:') {
-            const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsUrl = `${wsProto}//${location.host}/ws?room=${encodeURIComponent(clean)}`;
-            const ws = new WebSocket(wsUrl);
-            state.mp.ws = ws;
-            usingOwnServer = true;
-            ws.onopen = () => {
-              state.mp.transport = 'ws';
-              state.mp.p2pReady = true;
-              state.mp.errorCount = 0;
-              if (state.mp.pollTimer) { clearInterval(state.mp.pollTimer); state.mp.pollTimer = null; }
-              updateMpUI();
-              if (isHost) mpBroadcastState('host_init');
-              else mpSendSignal('guest_join');
-            };
-            ws.onmessage = (ev) => {
-              try {
-                const msg = JSON.parse(ev.data);
-                if (msg.kind === 'room_peers') {
-                  state.mp.peerConnected = msg.count >= 2;
-                  if (msg.count >= 2) state.mp.transport = 'ws';
-                  updateMpUI();
-                  return;
-                }
-                mpApplyRemotePayload(msg, 'ws');
-              } catch (e) {}
-            };
-            ws.onerror = () => {
-              // If not running on our Node server, fall back seamlessly to P2P + Relay
-              state.mp.ws = null;
-              mpInitPeerJS(clean, isHost);
-              if (!state.mp.pollTimer) state.mp.pollTimer = setInterval(mpPollOnce, 2600);
-            };
-          }
-        } catch (e) { usingOwnServer = false; }
+        // 2. Direct WebRTC P2P via PeerJS (starts immediately on GitHub Pages / local HTML!)
+        mpInitPeerJS(clean, isHost);
 
-        if (!usingOwnServer) {
-          mpInitPeerJS(clean, isHost);
-        }
+        // 3. Optional First-Party Node WebSocket (only if /healthz confirms our Node server is running)
+        try {
+          if ((location.protocol === 'http:' || location.protocol === 'https:') && location.origin !== 'null' && !location.hostname.endsWith('github.io')) {
+            fetch(new URL('/healthz', location.href).href, { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(txt => {
+              if (txt.trim() !== 'ok' || !state.mp.connected || state.mp.roomCode !== clean) return;
+              const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+              const ws = new WebSocket(`${wsProto}//${location.host}/ws?room=${encodeURIComponent(clean)}`);
+              state.mp.ws = ws;
+              ws.onopen = () => {
+                state.mp.transport = 'ws';
+                state.mp.p2pReady = true;
+                state.mp.errorCount = 0;
+                if (state.mp.pollTimer) { clearInterval(state.mp.pollTimer); state.mp.pollTimer = null; }
+                updateMpUI();
+                if (isHost) mpBroadcastState('host_init');
+                else mpSendSignal('guest_join');
+              };
+              ws.onmessage = (ev) => {
+                try {
+                  const msg = JSON.parse(ev.data);
+                  if (msg.kind === 'room_peers') {
+                    state.mp.peerConnected = msg.count >= 2;
+                    if (msg.count >= 2) state.mp.transport = 'ws';
+                    updateMpUI();
+                    return;
+                  }
+                  mpApplyRemotePayload(msg, 'ws');
+                } catch (e) {}
+              };
+            }).catch(() => {});
+          }
+        } catch (e) {}
 
         updateMpUI();
         renderAll();
