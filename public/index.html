@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>ChessSandbox — Manual 2-Player Chess</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -299,6 +301,180 @@
       animation: hintPulse 0.9s ease-in-out infinite;
     }
 
+    /* Fog of War Overlay — Customized Per UI Design */
+    .square.fog-hidden::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 35% 35%, rgba(36, 35, 32, 0.82), rgba(14, 13, 12, 0.92));
+      backdrop-filter: blur(2px);
+      z-index: 9;
+      pointer-events: none;
+      transition: background 0.25s ease;
+    }
+
+    /* Frutiger Aero Fog of War: Glossy Aqua Sky Mist + Specular Sheen */
+    body.ui-frutiger .square.fog-hidden::after {
+      background:
+        radial-gradient(circle at 28% 25%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 45%),
+        linear-gradient(165deg, rgba(186, 242, 255, 0.86) 0%, rgba(56, 189, 248, 0.78) 55%, rgba(14, 165, 233, 0.84) 100%);
+      backdrop-filter: blur(4px) saturate(150%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 -2px 6px rgba(12, 74, 110, 0.22);
+    }
+
+    /* Liquid Glass Fog of War: Frosted Crystalline Refractive Glass */
+    body.ui-liquid .square.fog-hidden::after {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(148, 163, 184, 0.22) 55%, rgba(255, 255, 255, 0.16) 100%);
+      backdrop-filter: blur(10px) saturate(180%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Modals match Frutiger Aero & Liquid Glass too */
+    body.ui-frutiger #end-modal > div,
+    body.ui-frutiger #promo-modal > div,
+    body.ui-frutiger #info-modal-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(214, 243, 255, 0.92) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 16px 40px rgba(8, 76, 134, 0.35), inset 0 1px 0 #ffffff !important;
+      color: #072b46 !important;
+    }
+    body.ui-liquid #end-modal > div,
+    body.ui-liquid #promo-modal > div,
+    body.ui-liquid #info-modal-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.65)) !important;
+      backdrop-filter: blur(24px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    /* Subtle, Eye-Friendly Info Icon Button */
+    .info-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.09);
+      color: #b0aea9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.12s ease, color 0.12s ease;
+      flex-shrink: 0;
+    }
+    .info-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: #fff;
+      transform: scale(1.08);
+    }
+    body.ui-frutiger .info-btn {
+      background: rgba(14, 116, 180, 0.18);
+      color: #07395c;
+      border-color: rgba(14, 116, 180, 0.35);
+    }
+
+    /* =========================================================================
+       SMOOTH UI TRANSITIONS & MICRO-ANIMATIONS
+       ========================================================================= */
+    #left-rail,
+    #right-sidebar,
+    .player-card,
+    .board-wrapper,
+    .square,
+    .eval-bar,
+    #right-sidebar > div:first-child,
+    #panel-play > div {
+      transition:
+        background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.25s ease,
+        padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-chess-dark,
+    .btn-chess-green,
+    .nav-tab {
+      transition:
+        background 0.24s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        color 0.2s ease,
+        transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelReveal {
+      0% { opacity: 0; transform: translateY(7px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .panel-animate-in {
+      animation: panelReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes backdropFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    #promo-modal:not(.hidden),
+    #end-modal:not(.hidden),
+    #info-modal:not(.hidden) {
+      animation: backdropFade 0.18s ease-out both;
+    }
+    #promo-modal:not(.hidden) > div,
+    #end-modal:not(.hidden) > div,
+    #info-modal:not(.hidden) > div {
+      animation: modalPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes dotPopIn {
+      0% { opacity: 0; transform: scale(0.45); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .move-dot,
+    .capture-ring {
+      animation: dotPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes boardPulseSwap {
+      0% { transform: scale(0.985); }
+      60% { transform: scale(1.008); }
+      100% { transform: scale(1); }
+    }
+    .board-wrapper.ui-morphing {
+      animation: boardPulseSwap 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes moveRowSlide {
+      0% { opacity: 0; transform: translateX(-6px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .move-row-latest {
+      animation: moveRowSlide 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Smooth Piece Icon 180-deg flip when toggling Flip Opp Pieces */
+    .piece-el svg {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth Bot Options expand */
+    #bot-options:not(.hidden),
+    #mp-connected:not(.hidden),
+    #mp-disconnected:not(.hidden),
+    #tool-banner:not(.hidden) {
+      animation: panelReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     /* Chess.com-style Live Evaluation Bar */
     .eval-bar {
       width: 20px;
@@ -367,6 +543,227 @@
       max-width: min(94vw, calc(100vh - 134px + 28px)) !important;
     }
 
+    /* Custom Board Radius */
+    .board-wrapper {
+      border-radius: var(--board-radius, 6px);
+    }
+
+    /* =========================================================================
+       BACKGROUND PRESETS
+       ========================================================================= */
+    body {
+      background-size: cover;
+      background-attachment: fixed;
+      transition: background 0.35s ease;
+    }
+    body.bg-chess-dark {
+      background: #302e2b;
+    }
+    body.bg-frutiger-sky {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 24%),
+        radial-gradient(circle at 82% 18%, rgba(186, 244, 255, 0.65) 0%, rgba(186, 244, 255, 0) 28%),
+        radial-gradient(circle at 75% 78%, rgba(163, 255, 130, 0.55) 0%, rgba(163, 255, 130, 0) 36%),
+        radial-gradient(circle at 20% 85%, rgba(74, 222, 128, 0.5) 0%, rgba(74, 222, 128, 0) 35%),
+        linear-gradient(175deg, #2794eb 0%, #59c5ff 42%, #8ce8ff 64%, #7be05b 100%);
+    }
+    body.bg-liquid-aurora {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 52% 88%, rgba(45, 212, 191, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 18% 78%, rgba(244, 114, 182, 0.36) 0%, transparent 40%),
+        linear-gradient(135deg, #0b1120 0%, #172554 48%, #1e1b4b 100%);
+    }
+    body.bg-midnight-nebula {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.32) 0%, transparent 45%),
+        linear-gradient(160deg, #090d16 0%, #111827 55%, #0f172a 100%);
+    }
+    body.bg-sunset-glow {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 146, 60, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(236, 72, 153, 0.42) 0%, transparent 48%),
+        linear-gradient(145deg, #2b1328 0%, #4a1c38 50%, #1f172a 100%);
+    }
+    body.bg-forest-mist {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(110, 231, 183, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 78% 82%, rgba(52, 211, 153, 0.22) 0%, transparent 48%),
+        linear-gradient(160deg, #102019 0%, #1a3328 55%, #0d1813 100%);
+    }
+    body.bg-espresso {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(217, 155, 92, 0.2) 0%, transparent 45%),
+        linear-gradient(155deg, #241913 0%, #34231a 55%, #1a120e 100%);
+    }
+    body.bg-pure-black {
+      background: #0a0a0c;
+    }
+
+    /* =========================================================================
+       UI STYLE: FRUTIGER AERO (2000s Glossy Aqua, Specular Sheen & Glass Orbs)
+       ========================================================================= */
+    body.ui-frutiger #left-rail,
+    body.ui-frutiger #right-sidebar,
+    body.ui-frutiger .player-card,
+    body.ui-frutiger #fs-floating-bar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(218, 245, 255, 0.54) 52%, rgba(186, 234, 255, 0.60) 100%) !important;
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.82) !important;
+      box-shadow: 0 10px 30px rgba(10, 82, 140, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      color: #0b2d48 !important;
+    }
+    body.ui-frutiger #right-sidebar > div:first-child,
+    body.ui-frutiger #panel-play > div,
+    body.ui-frutiger #panel-chat > div,
+    body.ui-frutiger #panel-coach > div,
+    body.ui-frutiger #panel-multiplayer .bg-\[\#21201d\],
+    body.ui-frutiger #mp-connected {
+      background: rgba(255, 255, 255, 0.42) !important;
+      border-color: rgba(255, 255, 255, 0.65) !important;
+    }
+    body.ui-frutiger #safe-chat-menu {
+      background: rgba(235, 249, 255, 0.92) !important;
+      border-color: rgba(110, 190, 240, 0.85) !important;
+    }
+    body.ui-frutiger .quick-chat-btn {
+      background: rgba(255, 255, 255, 0.82) !important;
+      color: #093454 !important;
+      border: 1px solid rgba(110, 190, 240, 0.65) !important;
+    }
+    body.ui-frutiger .text-white,
+    body.ui-frutiger .player-name-input {
+      color: #072b46 !important;
+    }
+    body.ui-frutiger .text-\[\#b0aea9\],
+    body.ui-frutiger .text-\[\#c7c5c0\],
+    body.ui-frutiger .text-\[\#9c9a95\],
+    body.ui-frutiger .text-\[\#8b8984\] {
+      color: #1f5575 !important;
+    }
+    body.ui-frutiger .btn-chess-green {
+      background: linear-gradient(180deg, #a6f25c 0%, #65c928 48%, #4ab018 52%, #72df36 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 4px 12px rgba(34, 139, 34, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 60, 0, 0.45);
+    }
+    body.ui-frutiger .btn-chess-dark {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(215, 241, 255, 0.72) 50%, rgba(183, 227, 252, 0.78) 54%, rgba(226, 248, 255, 0.88) 100%) !important;
+      border: 1px solid rgba(110, 190, 240, 0.8) !important;
+      box-shadow: 0 2px 6px rgba(14, 102, 168, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      color: #093454 !important;
+    }
+    body.ui-frutiger .btn-chess-dark.active {
+      background: linear-gradient(180deg, #62d4ff 0%, #199bf0 50%, #0d82d6 53%, #46bfff 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      text-shadow: 0 1px 2px rgba(0, 40, 90, 0.4);
+    }
+    body.ui-frutiger .nav-tab.nav-active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(190, 236, 255, 0.75)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: #072b46 !important;
+    }
+    body.ui-frutiger .move-row:nth-child(odd) { background-color: rgba(255, 255, 255, 0.48) !important; }
+    body.ui-frutiger .move-row:nth-child(even) { background-color: rgba(222, 246, 255, 0.42) !important; }
+    body.ui-frutiger .move-row span { color: #0a2e4a !important; }
+    body.ui-frutiger .board-wrapper {
+      box-shadow: 0 14px 36px rgba(8, 76, 134, 0.34), 0 0 0 3px rgba(255, 255, 255, 0.75), inset 0 2px 8px rgba(255, 255, 255, 0.4) !important;
+    }
+    body.ui-frutiger .square.light {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 55%);
+    }
+    body.ui-frutiger .square.dark {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 50%);
+    }
+    body.ui-frutiger input[type="text"],
+    body.ui-frutiger select {
+      background-color: rgba(255, 255, 255, 0.75) !important;
+      color: #072b46 !important;
+      border-color: rgba(96, 180, 230, 0.75) !important;
+    }
+
+    /* =========================================================================
+       UI STYLE: LIQUID GLASS (Frosted Refractive Translucent Glassmorphism)
+       ========================================================================= */
+    body.ui-liquid #left-rail,
+    body.ui-liquid #right-sidebar,
+    body.ui-liquid .player-card,
+    body.ui-liquid #fs-floating-bar {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+      backdrop-filter: blur(24px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.26) !important;
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.36),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
+    }
+    body.ui-liquid #right-sidebar > div:first-child,
+    body.ui-liquid #panel-play > div,
+    body.ui-liquid #panel-chat > div,
+    body.ui-liquid #panel-coach > div,
+    body.ui-liquid #panel-multiplayer .bg-\[\#21201d\],
+    body.ui-liquid #mp-connected {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+    body.ui-liquid #safe-chat-menu {
+      background: rgba(18, 22, 32, 0.78) !important;
+      backdrop-filter: blur(20px) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+    }
+    body.ui-liquid .btn-chess-dark {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07)) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+      color: #ffffff !important;
+    }
+    body.ui-liquid .btn-chess-dark:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12)) !important;
+    }
+    body.ui-liquid .btn-chess-dark.active,
+    body.ui-liquid .btn-chess-green {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.72), rgba(129, 140, 248, 0.72)) !important;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.65) !important;
+      color: #ffffff !important;
+    }
+    body.ui-liquid .nav-tab.nav-active {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    body.ui-liquid .move-row:nth-child(odd) { background-color: rgba(255, 255, 255, 0.06) !important; }
+    body.ui-liquid .move-row:nth-child(even) { background-color: rgba(255, 255, 255, 0.02) !important; }
+    body.ui-liquid .board-wrapper {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55) !important;
+    }
+    body.ui-liquid .chess-board {
+      border-radius: calc(var(--board-radius, 6px) - 2px);
+      overflow: hidden;
+    }
+    body.ui-liquid .square.light {
+      background-color: rgba(255, 255, 255, 0.72) !important;
+    }
+    body.ui-liquid .square.dark {
+      background-color: rgba(96, 165, 250, 0.38) !important;
+    }
+    body.ui-liquid .eval-bar {
+      background-color: rgba(15, 23, 42, 0.55) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
     /* Piece Skins */
     .board-wrapper.piece-skin-wood .piece-el[data-color="w"] {
       filter: sepia(0.38) saturate(1.15) brightness(0.98) drop-shadow(0 2px 3px rgba(45, 22, 5, 0.45));
@@ -399,9 +796,37 @@
       overflow: hidden;
     }
 
-    /* Fullscreen / Theater Board Mode */
+    /* iPadOS / Touch Safari Anti-Zoom, Anti-Rubberband & Crisp Tap Handling */
+    html, body {
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .board-wrapper, .chess-board, .square, .piece-el, button {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    button, .nav-tab, .quick-chat-btn, .mp-seat-btn {
+      touch-action: manipulation;
+    }
+    @media (pointer: coarse) {
+      body {
+        background-attachment: scroll !important;
+      }
+      /* Prevent iPad Safari from auto-zooming when tapping Chat / Room / Name inputs */
+      input[type="text"], textarea, select {
+        font-size: 16px !important;
+      }
+      #fs-floating-bar button, .quick-chat-btn, .mp-seat-btn {
+        min-height: 36px;
+      }
+    }
+
+    /* Fullscreen / Theater Board Mode (uses 100dvh so iPad Safari toolbars never clip the board) */
     body.board-fullscreen {
       overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
     }
     body.board-fullscreen #left-rail,
     body.board-fullscreen #right-sidebar {
@@ -411,7 +836,8 @@
       max-width: 100vw !important;
       width: 100vw !important;
       height: 100vh !important;
-      padding: 10px 14px !important;
+      height: 100dvh !important;
+      padding: calc(56px + env(safe-area-inset-top, 0px)) 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px !important;
       justify-content: center !important;
       align-items: center !important;
     }
@@ -424,13 +850,37 @@
     body.board-fullscreen #top-player-bar,
     body.board-fullscreen #bottom-player-bar,
     body.board-fullscreen #tool-banner {
-      max-width: min(92vw, calc(100vh - 138px)) !important;
+      max-width: min(94vw, calc(100vh - 186px)) !important;
+      max-width: min(94vw, calc(100dvh - 186px)) !important;
+    }
+    body.board-fullscreen #board-stage {
+      max-width: min(96vw, calc(100vh - 186px + 28px)) !important;
+      max-width: min(96vw, calc(100dvh - 186px + 28px)) !important;
     }
     #fs-floating-bar {
       display: none;
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: calc(10px + env(safe-area-inset-right, 0px));
     }
     body.board-fullscreen #fs-floating-bar {
       display: flex;
+    }
+    body.board-fullscreen.fs-chat-open #right-sidebar {
+      display: flex !important;
+      position: fixed !important;
+      top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+      right: calc(12px + env(safe-area-inset-right, 0px)) !important;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      width: min(350px, calc(100vw - 24px)) !important;
+      max-height: calc(100dvh - 74px - env(safe-area-inset-top, 0px)) !important;
+      z-index: 60 !important;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72) !important;
+    }
+    #btn-chat-fs-close {
+      display: none;
+    }
+    body.board-fullscreen.fs-chat-open #btn-chat-fs-close {
+      display: inline-flex;
     }
 
     .square:hover .piece-el {
@@ -485,17 +935,23 @@
       background-color: #262522;
     }
 
-    /* Spare piece button */
+    /* Spare piece button — high contrast so Black & White icons pop clearly */
     .spare-btn {
       transition: background-color 0.12s, transform 0.1s, border-color 0.12s;
-      border: 2px solid transparent;
+      border: 2px solid rgba(255, 255, 255, 0.06);
+    }
+    .spare-btn.spare-black-tile {
+      background-color: #5b5852;
+    }
+    .spare-btn.spare-black-tile:hover {
+      background-color: #6b6861;
     }
     .spare-btn:hover {
-      background-color: #3d3b38;
+      background-color: #42403c;
       transform: translateY(-1px);
     }
     .spare-btn.selected-tool {
-      background-color: #3d4b2f;
+      background-color: #3d4b2f !important;
       border-color: var(--accent-green);
     }
 
@@ -522,37 +978,42 @@
       background-color: #1f1e1b;
     }
 
-    /* Dual Tabletop Toast Notifications (Your Left + Flipped on Opponent's Left) */
+    /* Dual Tabletop Toast Notifications — Anchored cleanly to Board Column (Never Covers Sidebar!) */
     .chess-toast {
-      position: fixed;
-      background: rgba(31, 30, 27, 0.96);
-      color: #fff;
-      border: 1px solid #52504b;
+      position: absolute;
+      background: rgba(28, 27, 24, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f5f4f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-left: 3px solid #81b64c;
-      padding: 9px 15px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      max-width: min(320px, 78vw);
-      box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+      line-height: 1.25;
+      max-width: min(230px, 60%);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 10000;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 60;
+      white-space: normal;
+      word-break: break-word;
     }
     #toast {
-      bottom: 18px;
-      left: 18px;
-      transform: translateY(14px);
+      bottom: 8px;
+      left: 8px;
+      transform: translateY(8px);
     }
     #toast.show {
       opacity: 1;
       transform: translateY(0);
     }
     #toast-opp {
-      top: 18px;
-      right: 18px;
-      transform: rotate(180deg) translateY(14px);
+      top: 8px;
+      right: 8px;
+      transform: rotate(180deg) translateY(8px);
     }
     #toast-opp.show {
       opacity: 1;
@@ -621,6 +1082,19 @@
         <span class="hidden xl:inline">Spare Pieces</span>
       </button>
 
+      <button id="nav-chat" class="nav-tab flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-semibold text-[#b0aea9] hover:bg-[#383632] hover:text-white transition cursor-pointer" title="Chat with Opponent">
+        <svg class="w-5 h-5 shrink-0 text-[#34d399]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span class="hidden xl:inline">Chat</span>
+        <span id="nav-chat-badge" class="hidden w-2 h-2 rounded-full bg-[#34d399] ml-auto shrink-0"></span>
+      </button>
+
+      <button id="nav-coach" class="nav-tab flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-semibold text-[#b0aea9] hover:bg-[#383632] hover:text-white transition cursor-pointer" title="Mittens Coach &amp; Game Analysis">
+        <span class="w-5 h-5 shrink-0 flex items-center justify-center text-base leading-none">🐱</span>
+        <span class="hidden xl:inline">Mittens Coach</span>
+      </button>
+
       <button id="nav-settings" class="nav-tab flex items-center gap-2.5 px-2.5 py-2 rounded-md text-sm font-semibold text-[#b0aea9] hover:bg-[#383632] hover:text-white transition cursor-pointer" title="Themes, Clocks & FEN">
         <svg class="w-5 h-5 shrink-0 text-[#6ab0f3]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -664,13 +1138,35 @@
     <section id="center-column" class="flex flex-col items-center justify-center w-full lg:flex-1 max-w-[640px]">
 
       <!-- Floating Fullscreen Bar (visible only in Fullscreen Board Mode) -->
-      <div id="fs-floating-bar" class="fixed top-3 right-3 z-50 items-center gap-1.5 bg-[#262522]/95 backdrop-blur border border-[#4a4844] rounded-lg p-1.5 shadow-2xl">
+      <div id="fs-floating-bar" class="fixed top-3 right-3 z-50 flex-wrap justify-end max-w-[calc(100vw-24px)] items-center gap-1.5 bg-[#262522]/95 backdrop-blur border border-[#4a4844] rounded-lg p-1.5 shadow-2xl">
+        <button id="fs-chat" class="relative btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold text-white cursor-pointer flex items-center gap-1" title="Open Opponent Chat">
+          <span>💬</span><span>Chat</span>
+          <span id="fs-chat-badge" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-[#262522]"></span>
+        </button>
         <button id="fs-hint" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold text-[#a3e635] cursor-pointer" title="Stockfish Hint (H)">Hint</button>
         <button id="fs-undo" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold cursor-pointer" title="Undo (Ctrl+Z)">Undo</button>
         <button id="fs-redo" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold cursor-pointer" title="Redo (Ctrl+Y)">Redo</button>
         <button id="fs-flip" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold cursor-pointer" title="Flip Board (F)">Flip</button>
+        <button id="fs-replay" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold text-[#93c5fd] cursor-pointer" title="Autoplay Match Replay">▶ Replay</button>
         <button id="fs-reset" class="btn-chess-dark px-2.5 py-1.5 rounded text-xs font-semibold cursor-pointer" title="New Game">Reset</button>
         <button id="fs-exit" class="btn-chess-green px-3 py-1.5 rounded text-xs font-bold cursor-pointer" title="Exit Fullscreen (Esc / Z)">Exit Fullscreen</button>
+      </div>
+
+      <!-- Match Replay Bar (visible during Autoplay Replay) -->
+      <div id="replay-bar" class="hidden w-full max-w-[min(76vh,620px)] mb-2 px-3 py-2 rounded-xl bg-[#242320] border border-[#81b64c]/60 shadow-xl flex flex-wrap items-center justify-between gap-2 z-30">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xs font-extrabold text-[#9ad95d]">🎬 Replay</span>
+          <span id="replay-status" class="text-xs font-semibold text-white truncate">Move 0 / 0</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="btn-replay-start" class="btn-chess-dark px-2 py-1 rounded text-xs font-bold cursor-pointer" title="Start">⏮</button>
+          <button id="btn-replay-prev" class="btn-chess-dark px-2 py-1 rounded text-xs font-bold cursor-pointer" title="Previous Move">◀</button>
+          <button id="btn-replay-play" class="btn-chess-green px-2.5 py-1 rounded text-xs font-bold cursor-pointer" title="Play / Pause">⏸</button>
+          <button id="btn-replay-next" class="btn-chess-dark px-2 py-1 rounded text-xs font-bold cursor-pointer" title="Next Move">▶</button>
+          <button id="btn-replay-end" class="btn-chess-dark px-2 py-1 rounded text-xs font-bold cursor-pointer" title="End">⏭</button>
+          <button id="btn-replay-speed" class="btn-chess-dark px-2 py-1 rounded text-[11px] font-bold text-[#fde68a] cursor-pointer" title="Replay Speed">1x</button>
+          <button id="btn-replay-exit" class="px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/35 border border-red-400/40 text-xs font-bold text-red-200 cursor-pointer" title="Exit Replay">✕</button>
+        </div>
       </div>
 
       <!-- Top Player Card -->
@@ -717,6 +1213,53 @@
               <button id="promo-keep-pawn" class="w-full py-1.5 rounded-md text-xs font-semibold bg-[#3a3835] hover:bg-[#4a4844] text-[#d4d2cd] cursor-pointer">Keep as Pawn</button>
             </div>
           </div>
+
+          <!-- Game Over / End Screen Overlay (Checkmate, King Captured, or Stalemate) -->
+          <div id="end-modal" class="hidden absolute inset-0 bg-black/65 backdrop-blur-[3px] z-40 flex items-center justify-center p-4">
+            <div class="bg-[#262522] border border-[#4a4844] rounded-2xl p-5 shadow-2xl flex flex-col items-center gap-3.5 max-w-[310px] w-full text-center">
+              <div id="end-trophy" class="w-12 h-12 rounded-full bg-[#38462b] border-2 border-[#81b64c] flex items-center justify-center text-2xl shadow-lg">👑</div>
+              <div>
+                <div id="end-title" class="text-xl font-extrabold text-white tracking-tight">White Wins!</div>
+                <div id="end-subtitle" class="text-xs font-semibold text-[#b0aea9] mt-0.5">by Checkmate</div>
+              </div>
+              <div class="w-full grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-[#1d1c1a] border border-[#383632] rounded-xl p-2.5">
+                <div class="flex flex-col items-center gap-1 min-w-0">
+                  <div id="end-w-icon" class="w-8 h-8"></div>
+                  <span id="end-w-name" class="text-[11px] font-bold text-white truncate w-full">White</span>
+                </div>
+                <div id="end-score" class="text-xs font-extrabold px-2 py-1 rounded bg-[#302e2b] text-[#d4d2cd]">1 - 0</div>
+                <div class="flex flex-col items-center gap-1 min-w-0">
+                  <div id="end-b-icon" class="w-8 h-8"></div>
+                  <span id="end-b-name" class="text-[11px] font-bold text-white truncate w-full">Black</span>
+                </div>
+              </div>
+              <div id="end-stats" class="text-[11px] text-[#9c9a95] font-medium">0 moves played</div>
+              <div class="w-full flex flex-col gap-2">
+                <button id="end-btn-rematch" class="btn-chess-green w-full py-2.5 rounded-lg font-bold text-sm cursor-pointer">New Game</button>
+                <button id="end-btn-replay" class="btn-chess-dark w-full py-2 rounded-lg font-bold text-xs text-[#93c5fd] border border-[#60a5fa]/40 cursor-pointer">▶ Watch Match Replay</button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="end-btn-undo" class="btn-chess-dark py-2 rounded-lg font-semibold text-xs cursor-pointer">Undo Last Move</button>
+                  <button id="end-btn-view" class="btn-chess-dark py-2 rounded-lg font-semibold text-xs cursor-pointer">View Board</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Board-Anchored Toasts: Your Left (Bottom-Left) & Opponent's Left (Top-Right, Flipped 180°) -->
+          <div id="toast" class="chess-toast"></div>
+          <div id="toast-opp" class="chess-toast"></div>
+
+          <!-- Mode & Variant Info Modal -->
+          <div id="info-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+            <div id="info-modal-card" class="bg-[#262522] border border-[#4a4844] rounded-2xl p-4 shadow-2xl flex flex-col gap-2.5 max-w-[310px] w-full">
+              <div class="flex items-center justify-between gap-2">
+                <div id="info-modal-title" class="text-sm font-extrabold text-white">Mode Info</div>
+                <button id="info-modal-close" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center justify-center cursor-pointer">✕</button>
+              </div>
+              <p id="info-modal-body" class="text-xs text-[#c7c5c0] leading-relaxed"></p>
+              <button id="info-modal-ok" class="btn-chess-green w-full py-2 rounded-lg font-bold text-xs cursor-pointer mt-1">Got it</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -746,7 +1289,7 @@
     <aside id="right-sidebar" class="w-full lg:w-[340px] xl:w-[370px] bg-[#262522] border border-[#3d3b38] rounded-xl flex flex-col overflow-hidden shadow-xl max-h-[84vh] lg:max-h-[calc(100vh-2.5rem)]">
 
       <!-- Mode Status Header -->
-      <div class="px-4 py-3 bg-[#21201d] border-b border-[#3d3b38] flex items-center justify-between gap-2">
+      <div class="px-4 py-2.5 bg-[#21201d] border-b border-[#3d3b38] flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-[#81b64c] shadow-[0_0_8px_#81b64c] shrink-0"></span>
           <span id="status-title" class="font-bold text-sm text-white truncate">100% Manual Control</span>
@@ -757,14 +1300,20 @@
       <!-- TAB 1: PLAY & MOVES -->
       <div id="panel-play" class="flex-1 flex flex-col min-h-0">
         <!-- Mode Switcher: Illegal (Free) vs Legal (Strict Rules) -->
-        <div class="px-3 pt-3 pb-2.5 bg-[#2b2926] border-b border-[#3d3b38] flex flex-col gap-2">
-          <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#1d1c1a] border border-[#3d3b38]">
-            <button id="btn-mode-illegal" class="py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#81b64c] text-white shadow-sm">
-              Illegal Mode
-            </button>
-            <button id="btn-mode-legal" class="py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white">
-              Legal Mode
-            </button>
+        <div class="px-3 pt-2.5 pb-2 bg-[#2b2926] border-b border-[#3d3b38] flex flex-col gap-1.5 shrink-0">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#1d1c1a] border border-[#3d3b38]">
+            <div class="relative flex items-center">
+              <button id="btn-mode-illegal" class="w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#81b64c] text-white shadow-sm text-center">
+                Illegal Mode
+              </button>
+              <button type="button" data-info="illegal" class="info-btn absolute right-1.5" title="About Illegal Mode">i</button>
+            </div>
+            <div class="relative flex items-center">
+              <button id="btn-mode-legal" class="w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white text-center">
+                Legal Mode
+              </button>
+              <button type="button" data-info="legal" class="info-btn absolute right-1.5" title="About Legal Mode">i</button>
+            </div>
           </div>
           <div id="mode-hint-text" class="text-[11px] text-[#b0aea9] leading-snug">
             <strong class="text-white">Illegal Mode:</strong> Move any White or Black piece anywhere, anytime. Drag off-board to delete.
@@ -820,6 +1369,13 @@
               <input id="chk-flip-opp" type="checkbox" class="accent-[#81b64c] w-3.5 h-3.5 rounded cursor-pointer" />
               <span>Flip Opp Pieces</span>
             </label>
+            <div class="flex items-center gap-1">
+              <label class="flex items-center gap-1.5 text-[11px] font-semibold text-[#93c5fd] cursor-pointer" title="Chess.com Fog of War: only see squares your pieces can move to or occupy">
+                <input id="chk-fog-war" type="checkbox" class="accent-[#3b82f6] w-3.5 h-3.5 rounded cursor-pointer" />
+                <span>Fog of War</span>
+              </label>
+              <button type="button" data-info="fog" class="info-btn" title="About Fog of War">i</button>
+            </div>
             <label class="flex items-center gap-1.5 text-[11px] font-semibold text-[#c7c5c0] cursor-pointer" title="Automatically flip board after every move for pass-and-play">
               <input id="chk-auto-flip" type="checkbox" class="accent-[#81b64c] w-3.5 h-3.5 rounded cursor-pointer" />
               <span>Auto-Flip</span>
@@ -828,7 +1384,7 @@
         </div>
 
         <!-- Move History Table -->
-        <div class="flex-1 overflow-y-auto thin-scroll min-h-[160px]" id="move-list-container">
+        <div class="flex-1 overflow-y-auto thin-scroll min-h-[64px]" id="move-list-container">
           <div id="move-list-empty" class="h-full flex flex-col items-center justify-center text-center p-6 text-[#8b8984]">
             <svg class="w-9 h-9 mb-2 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 2a3.5 3.5 0 0 0-2.1 6.3A4.5 4.5 0 0 0 8 12c0 1.2.5 2.3 1.3 3.1L7 19.5V21h10v-1.5l-2.3-4.4c.8-.8 1.3-1.9 1.3-3.1a4.5 4.5 0 0 0-1.9-3.7A3.5 3.5 0 0 0 12 2z"/>
@@ -840,11 +1396,19 @@
         </div>
 
         <!-- Control Bar (Hint, Undo, Redo, Flip, Clear Arrows) -->
-        <div class="p-3 bg-[#21201d] border-t border-[#3d3b38] flex flex-col gap-2">
-          <button id="btn-hint" class="w-full py-2 rounded-md bg-[#3c3a37] hover:bg-[#4a4844] border border-[#81b64c]/60 text-[#d8f3b5] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer" title="Get Best Move Hint from Stockfish (H)">
-            <svg class="w-4 h-4 text-[#a3e635]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
-            <span id="btn-hint-label">Stockfish Hint</span>
-          </button>
+        <div class="p-2.5 bg-[#21201d] border-t border-[#3d3b38] flex flex-col gap-1.5 shrink-0">
+          <div class="grid grid-cols-[1fr_auto_auto] gap-1.5">
+            <button id="btn-hint" class="py-2 rounded-md bg-[#3c3a37] hover:bg-[#4a4844] border border-[#81b64c]/60 text-[#d8f3b5] font-bold text-xs flex items-center justify-center gap-1.5 transition cursor-pointer" title="Get Best Move Hint from Stockfish (H)">
+              <svg class="w-4 h-4 text-[#a3e635]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+              <span id="btn-hint-label">Hint</span>
+            </button>
+            <button id="btn-open-coach" class="px-2.5 py-2 rounded-md bg-[#3a3326] hover:bg-[#4a4130] border border-[#f59e0b]/50 text-[#fde68a] font-bold text-xs flex items-center gap-1 transition cursor-pointer" title="Ask Coach Mittens">
+              <span>🐱</span><span>Mittens</span>
+            </button>
+            <button id="btn-replay" class="px-2.5 py-2 rounded-md bg-[#263244] hover:bg-[#32435b] border border-[#60a5fa]/50 text-[#bfdbfe] font-bold text-xs flex items-center gap-1 transition cursor-pointer" title="Autoplay Match Replay">
+              <span>▶</span><span>Replay</span>
+            </button>
+          </div>
 
           <div class="grid grid-cols-4 gap-1.5">
             <button id="btn-undo" class="btn-chess-dark py-2 rounded-md flex items-center justify-center gap-1 text-xs font-semibold cursor-pointer disabled:opacity-40" title="Undo Move (Ctrl+Z)">
@@ -896,7 +1460,7 @@
             <button data-seat="w" class="mp-seat-btn btn-chess-dark py-1.5 rounded-md text-xs font-semibold cursor-pointer" title="Control White pieces">White</button>
             <button data-seat="b" class="mp-seat-btn btn-chess-dark py-1.5 rounded-md text-xs font-semibold cursor-pointer" title="Control Black pieces">Black</button>
           </div>
-          <p class="text-[11px] text-[#8b8984]">Pick <strong>Both / Free</strong> for manual sandbox play, or <strong>White / Black</strong> to lock each device to its own side.</p>
+          <p id="mp-seat-desc" class="text-[11px] text-[#8b8984]">Host picks a side and the opponent is automatically locked to the opposite color (or pick <strong>Both / Free</strong>).</p>
         </div>
 
         <!-- Disconnected View: Create or Join Room -->
@@ -950,6 +1514,43 @@
             <button id="btn-mp-push" class="btn-chess-dark py-2 rounded-md text-xs font-semibold cursor-pointer" title="Force send your current board to your friend">Sync Board Now</button>
             <button id="btn-mp-leave" class="py-2 rounded-md text-xs font-bold bg-red-600/85 hover:bg-red-600 text-white transition cursor-pointer">Leave Room</button>
           </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-[#33312e]">
+            <span id="mp-debug-hint" class="text-[10px] text-[#9c9a95]">Auto-opens if not connected in 5s</span>
+            <button id="btn-mp-debug-toggle" type="button" class="text-[11px] font-bold px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[#fde68a] cursor-pointer">🛠️ Debug</button>
+          </div>
+
+          <!-- Connection Debug Panel (auto-opens after 5s if opponent hasn't connected) -->
+          <div id="mp-debug-panel" class="hidden bg-[#161513] border border-amber-400/50 rounded-lg p-2.5 flex flex-col gap-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2">
+              <span id="mp-debug-title" class="font-extrabold text-amber-300">🛠️ Connection Debug</span>
+              <button id="btn-mp-debug-close" type="button" class="text-[10px] px-1.5 py-0.5 rounded bg-[#2d2b28] text-[#b0aea9] hover:text-white cursor-pointer">Hide</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+              <div class="bg-[#21201d] rounded px-2 py-1 border border-[#32302d]">
+                <div class="text-[#8b8984]">Direct P2P</div>
+                <div id="dbg-p2p" class="text-white font-bold truncate">Idle</div>
+              </div>
+              <div class="bg-[#21201d] rounded px-2 py-1 border border-[#32302d]">
+                <div class="text-[#8b8984]">Relay WS</div>
+                <div id="dbg-ws" class="text-white font-bold truncate">Idle</div>
+              </div>
+              <div class="bg-[#21201d] rounded px-2 py-1 border border-[#32302d]">
+                <div class="text-[#8b8984]">Relay HTTP</div>
+                <div id="dbg-http" class="text-white font-bold truncate">Idle</div>
+              </div>
+              <div class="bg-[#21201d] rounded px-2 py-1 border border-[#32302d]">
+                <div class="text-[#8b8984]">Packets</div>
+                <div id="dbg-pkts" class="text-white font-bold truncate">Sent 0 · Recv 0</div>
+              </div>
+            </div>
+            <div id="mp-debug-log" class="bg-[#100f0e] border border-[#2d2b28] rounded p-2 font-mono text-[10px] text-[#c7c5c0] max-h-[110px] overflow-y-auto thin-scroll whitespace-pre-wrap leading-snug">Waiting for logs…</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-mp-debug-reconnect" type="button" class="btn-chess-green py-1.5 rounded text-[10px] font-bold cursor-pointer">🔄 Reconnect</button>
+              <button id="btn-mp-debug-test" type="button" class="btn-chess-dark py-1.5 rounded text-[10px] font-bold cursor-pointer">🧪 Test Wi-Fi</button>
+              <button id="btn-mp-debug-copy" type="button" class="btn-chess-dark py-1.5 rounded text-[10px] font-bold cursor-pointer">📋 Copy Log</button>
+            </div>
+          </div>
         </div>
 
         <!-- Offline / Restricted Wi-Fi Fallback: Instant Code Sync -->
@@ -964,8 +1565,158 @@
         </div>
       </div>
 
+      <!-- TAB 6: IN-GAME CHAT WITH OPPONENT -->
+      <div id="panel-chat" class="hidden flex-1 flex flex-col min-h-0">
+        <div class="px-4 py-2.5 bg-[#242320] border-b border-[#3d3b38] flex items-center justify-between gap-2 shrink-0">
+          <div>
+            <div class="text-sm font-bold text-white">Opponent Chat</div>
+            <div id="chat-sub" class="text-[11px] text-[#9c9a95]">Live in Multiplayer, or local notes</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-chat-clear" class="text-[11px] font-semibold px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[#c7c5c0] cursor-pointer">Clear</button>
+            <button id="btn-chat-fs-close" class="items-center justify-center text-[11px] font-bold px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-white cursor-pointer" title="Close Chat">✕</button>
+          </div>
+        </div>
+
+        <!-- Messages List -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto thin-scroll p-3 flex flex-col gap-2 min-h-[100px]">
+          <div id="chat-empty" class="h-full flex flex-col items-center justify-center text-center p-4 text-[#8b8984]">
+            <div class="text-2xl mb-1.5">💬</div>
+            <div class="text-xs font-semibold text-[#b0aea9]">No messages yet</div>
+            <div class="text-[11px] mt-1 max-w-[220px]">Send a message or quick reaction below—your opponent sees it live in Multiplayer!</div>
+          </div>
+        </div>
+
+        <!-- Safe Chat Presets + Input Bar -->
+        <div class="p-2.5 bg-[#21201d] border-t border-[#3d3b38] flex flex-col gap-2 shrink-0 relative">
+          <!-- Expandable 2008-style Safe Chat Menu -->
+          <div id="safe-chat-menu" class="hidden max-h-[210px] overflow-y-auto thin-scroll p-2 rounded-lg bg-[#181715] border border-[#4a4844] shadow-xl flex flex-col gap-2">
+            <div class="flex items-center justify-between border-b border-[#33312e] pb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#9ad95d]">🗨️ Safe Chat Presets</span>
+              <button type="button" id="btn-safe-chat-close" class="text-[10px] text-[#9c9a95] hover:text-white px-1.5 py-0.5 rounded bg-[#2a2926] cursor-pointer">Close</button>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#9c9a95] mb-1">Basic</div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-quickchat="Ok" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Ok</button>
+                <button type="button" data-quickchat="No" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">No</button>
+                <button type="button" data-quickchat="Yes" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Yes</button>
+                <button type="button" data-quickchat="Wait!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Wait!</button>
+                <button type="button" data-quickchat="Oops!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Oops!</button>
+                <button type="button" data-quickchat="Brb" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Brb</button>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#9c9a95] mb-1">Game</div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-quickchat="Good game!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Good game!</button>
+                <button type="button" data-quickchat="Good luck!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Good luck!</button>
+                <button type="button" data-quickchat="Nice move!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Nice move!</button>
+                <button type="button" data-quickchat="Wait undo!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Wait undo!</button>
+                <button type="button" data-quickchat="Your turn" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Your turn</button>
+                <button type="button" data-quickchat="Rematch?" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Rematch?</button>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#9c9a95] mb-1">Issues &amp; Class</div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-quickchat="I can't move" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#fde68a] cursor-pointer">I can't move</button>
+                <button type="button" data-quickchat="There's a bug" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#fca5a5] cursor-pointer">There's a bug</button>
+                <button type="button" data-quickchat="The teacher next to me" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#93c5fd] cursor-pointer">The teacher next to me</button>
+                <button type="button" data-quickchat="Hold on!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Hold on!</button>
+                <button type="button" data-quickchat="Lagging!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Lagging!</button>
+                <button type="button" data-quickchat="Gotta go!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Gotta go!</button>
+              </div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-[#9c9a95] mb-1">Chat &amp; Fun</div>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" data-quickchat="Hi!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Hi!</button>
+                <button type="button" data-quickchat="Bye!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Bye!</button>
+                <button type="button" data-quickchat="Uh oh 👀" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Uh oh 👀</button>
+                <button type="button" data-quickchat="Meow 🐱" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Meow 🐱</button>
+                <button type="button" data-quickchat="Oof" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Oof</button>
+                <button type="button" data-quickchat="XD" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">XD</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Always-visible Quick Row -->
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-quickchat="Ok" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Ok</button>
+            <button type="button" data-quickchat="No" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">No</button>
+            <button type="button" data-quickchat="Good game!" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#e8e6e3] cursor-pointer">Good game!</button>
+            <button type="button" data-quickchat="I can't move" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#fde68a] cursor-pointer">I can't move</button>
+            <button type="button" data-quickchat="The teacher next to me" class="quick-chat-btn px-2 py-1 rounded bg-[#363430] hover:bg-[#464440] text-[11px] font-semibold text-[#93c5fd] cursor-pointer">Teacher next to me</button>
+            <button type="button" id="btn-safe-chat-toggle" class="px-2 py-1 rounded bg-[#42582c] hover:bg-[#526e37] border border-[#81b64c]/40 text-[11px] font-bold text-[#d9f99d] cursor-pointer">🗨️ Safe Chat</button>
+          </div>
+
+          <!-- Free-Type Chat Input -->
+          <div class="flex gap-1.5">
+            <input id="chat-input" type="text" maxlength="200" placeholder="Type a message..." class="flex-1 px-3 py-2 rounded-lg bg-[#1d1c1a] border border-[#3d3b38] text-xs text-white placeholder-[#7a7873] focus:outline-none focus:border-[#81b64c]" aria-label="Chat message" />
+            <button id="btn-chat-send" class="btn-chess-green px-3.5 py-2 rounded-lg font-bold text-xs cursor-pointer shrink-0">Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: MITTENS COACH & GAME REVIEW -->
+      <div id="panel-coach" class="hidden flex-1 flex flex-col p-4 pb-8 gap-3.5 overflow-y-auto thin-scroll">
+        <!-- Mittens Header Card -->
+        <div class="bg-[#21201d] border border-[#3d3b38] rounded-xl p-3 flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#fde68a] to-[#f59e0b] border-2 border-white/40 flex items-center justify-center shrink-0 shadow-md text-2xl">
+            🐱
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm text-white">Coach Mittens</span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/40">??? ELO</span>
+            </div>
+            <div class="text-[11px] text-[#b0aea9] mt-0.5">“Meow. I’m just a tiny kitty who sees every blunder.”</div>
+          </div>
+        </div>
+
+        <!-- Live Commentary Toggle -->
+        <label class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#21201d] border border-[#3d3b38] text-xs font-semibold text-[#e8e6e3] cursor-pointer">
+          <span>Live Move Commentary</span>
+          <input id="chk-mittens-live" type="checkbox" checked class="accent-[#81b64c] w-4 h-4 cursor-pointer" />
+        </label>
+
+        <!-- Mittens Speech Bubble + Move Badge -->
+        <div class="bg-[#1d1c1a] border border-[#3d3b38] rounded-xl p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="coach-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#363430] text-[#d4d2cd]">Ready to Judge</span>
+            <span id="coach-eval" class="text-xs font-mono font-bold text-[#a3e635]">Eval: 0.0</span>
+          </div>
+          <p id="coach-speech" class="text-xs text-[#f0eee9] leading-relaxed">Make a move or tap <strong>Analyze Position</strong> below, and I’ll tell you how bad—or purr-fect—it is. Meow.</p>
+          <div id="coach-best-line" class="hidden text-[11px] font-semibold text-[#93c5fd] pt-1 border-t border-[#32302d]"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-coach-analyze" class="btn-chess-green py-2.5 px-3 rounded-lg font-bold text-xs cursor-pointer">Analyze Position</button>
+          <button id="btn-coach-review" class="btn-chess-dark py-2.5 px-3 rounded-lg font-bold text-xs cursor-pointer">Game Review</button>
+        </div>
+
+        <!-- Game Review Summary (Accuracy + Move Breakdown) -->
+        <div id="coach-review-box" class="hidden flex flex-col gap-2.5 pt-2 border-t border-[#3d3b38]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95]">Game Review</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-[#21201d] border border-[#3d3b38] rounded-lg p-2.5 text-center">
+              <div class="text-[10px] font-bold uppercase text-[#9c9a95]">White Accuracy</div>
+              <div id="review-acc-w" class="text-lg font-extrabold text-white mt-0.5">--%</div>
+            </div>
+            <div class="bg-[#21201d] border border-[#3d3b38] rounded-lg p-2.5 text-center">
+              <div class="text-[10px] font-bold uppercase text-[#9c9a95]">Black Accuracy</div>
+              <div id="review-acc-b" class="text-lg font-extrabold text-white mt-0.5">--%</div>
+            </div>
+          </div>
+          <div id="review-counts" class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-bold"></div>
+          <div id="review-list" class="flex flex-col gap-1 max-h-48 overflow-y-auto thin-scroll"></div>
+        </div>
+      </div>
+
       <!-- TAB 2: SPARE PIECES (BOARD EDITOR) -->
-      <div id="panel-pieces" class="hidden flex-1 flex flex-col p-4 gap-4 overflow-y-auto thin-scroll">
+      <div id="panel-pieces" class="hidden flex-1 flex flex-col p-4 pb-10 gap-3.5 overflow-y-auto thin-scroll">
         <div>
           <h2 class="text-sm font-bold text-white">Place or Remove Pieces</h2>
           <p class="text-xs text-[#b0aea9] mt-0.5">Select a piece below and click any square on the board to spawn it, or pick the Move Pointer to resume dragging.</p>
@@ -985,14 +1736,14 @@
 
         <!-- White Spare Pieces -->
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">White Pieces</div>
-          <div id="spare-white" class="grid grid-cols-6 gap-1.5"></div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">White Pieces <span class="text-[#fde047] normal-case font-semibold">(★ Omni moves anywhere!)</span></div>
+          <div id="spare-white" class="grid grid-cols-7 gap-1"></div>
         </div>
 
         <!-- Black Spare Pieces -->
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">Black Pieces</div>
-          <div id="spare-black" class="grid grid-cols-6 gap-1.5"></div>
+          <div id="spare-black" class="grid grid-cols-7 gap-1"></div>
         </div>
 
         <!-- Quick Presets -->
@@ -1005,12 +1756,100 @@
             <button id="preset-empty" class="btn-chess-dark py-2 px-2.5 rounded-md text-xs font-semibold cursor-pointer">Empty Board</button>
           </div>
         </div>
+
+        <!-- Custom Board Variants (clean full-width cards, zero text truncation) -->
+        <div class="pt-2 border-t border-[#3d3b38]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#e5a93c] mb-2">Custom Board Variants</div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <button id="variant-queens" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>👑 All Queens</span><span class="text-[10px] text-[#9c9a95]">15 Queens each</span></button>
+              <button type="button" data-info="queens" class="info-btn" title="About All Queens">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-horde" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>⚔️ Pawn Horde</span><span class="text-[10px] text-[#9c9a95]">36 Pawns vs Army</span></button>
+              <button type="button" data-info="horde" class="info-btn" title="About Pawn Horde">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-knights" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>🐴 4-Knight Rush</span><span class="text-[10px] text-[#9c9a95]">Extra Knights</span></button>
+              <button type="button" data-info="knights" class="info-btn" title="About 4-Knight Rush">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-peasant" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>🛡️ Peasants' Revolt</span><span class="text-[10px] text-[#9c9a95]">8 Pawns vs 3 Knights</span></button>
+              <button type="button" data-info="peasant" class="info-btn" title="About Peasants' Revolt">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-upside" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>🙃 Upside-Down</span><span class="text-[10px] text-[#9c9a95]">Flipped Armies</span></button>
+              <button type="button" data-info="upside" class="info-btn" title="About Upside-Down">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-chaos" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between"><span>🎲 Chaos Shuffle</span><span class="text-[10px] text-[#9c9a95]">Random Army</span></button>
+              <button type="button" data-info="chaos" class="info-btn" title="About Chaos Shuffle">i</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="variant-omni" class="flex-1 btn-chess-dark py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer text-left flex items-center justify-between border border-amber-400/40"><span>✨ Omni Battle</span><span class="text-[10px] text-[#fde047]">OP Moves Anywhere</span></button>
+              <button type="button" data-info="omni" class="info-btn" title="About Omni Battle">i</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- TAB 3: CUSTOMIZE, BOARD THEMES, ANIMATIONS, CLOCKS & FEN -->
+      <!-- TAB 3: CUSTOMIZE, UI STYLES, BACKGROUNDS, BOARD THEMES, ANIMATIONS, CLOCKS & FEN -->
       <div id="panel-settings" class="hidden flex-1 flex flex-col p-4 gap-4 overflow-y-auto thin-scroll">
-        <!-- Board Styles (10 Presets) -->
+        <!-- Overall UI Aesthetic Style -->
         <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">UI Style</div>
+          <div class="grid grid-cols-3 gap-1.5" id="ui-style-picker">
+            <button data-uistyle="classic" class="uistyle-btn btn-chess-dark active py-2 px-1.5 rounded-lg text-xs font-bold cursor-pointer">Classic</button>
+            <button data-uistyle="frutiger" class="uistyle-btn btn-chess-dark py-2 px-1.5 rounded-lg text-xs font-bold cursor-pointer">Frutiger Aero</button>
+            <button data-uistyle="liquid" class="uistyle-btn btn-chess-dark py-2 px-1.5 rounded-lg text-xs font-bold cursor-pointer">Liquid Glass</button>
+          </div>
+        </div>
+
+        <!-- Background Chooser + Custom Color -->
+        <div class="pt-3 border-t border-[#3d3b38]">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">Background</div>
+          <div class="grid grid-cols-2 gap-1.5" id="bg-picker">
+            <button data-bg="bg-chess-dark" class="bg-btn btn-chess-dark active py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-[#302e2b] border border-white/30 shrink-0"></span>
+              <span class="truncate">Chess Dark</span>
+            </button>
+            <button data-bg="bg-frutiger-sky" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#7be05b] border border-white/50 shrink-0"></span>
+              <span class="truncate">Frutiger Sky</span>
+            </button>
+            <button data-bg="bg-liquid-aurora" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#2dd4bf] via-[#38bdf8] to-[#a855f7] border border-white/40 shrink-0"></span>
+              <span class="truncate">Liquid Aurora</span>
+            </button>
+            <button data-bg="bg-midnight-nebula" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#090d16] to-[#4f46e5] border border-white/30 shrink-0"></span>
+              <span class="truncate">Midnight Nebula</span>
+            </button>
+            <button data-bg="bg-sunset-glow" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#4a1c38] to-[#fb923c] border border-white/30 shrink-0"></span>
+              <span class="truncate">Sunset Glow</span>
+            </button>
+            <button data-bg="bg-forest-mist" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#0d1813] to-[#34d399] border border-white/30 shrink-0"></span>
+              <span class="truncate">Forest Mist</span>
+            </button>
+            <button data-bg="bg-espresso" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#1a120e] to-[#9a6338] border border-white/30 shrink-0"></span>
+              <span class="truncate">Espresso</span>
+            </button>
+            <button data-bg="bg-pure-black" class="bg-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-full bg-[#0a0a0c] border border-white/30 shrink-0"></span>
+              <span class="truncate">OLED Black</span>
+            </button>
+          </div>
+          <label class="flex items-center justify-between px-2.5 py-1.5 mt-2 rounded-md bg-[#1d1c1a] border border-[#3d3b38] text-[11px] font-semibold text-[#c7c5c0] cursor-pointer">
+            <span>Custom Background Color</span>
+            <input id="color-custom-bg" type="color" value="#302e2b" class="w-6 h-5 bg-transparent border-0 cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Board Styles (12 Presets including Aero & Crystal) -->
+        <div class="pt-3 border-t border-[#3d3b38]">
           <div class="text-xs font-bold uppercase tracking-wider text-[#9c9a95] mb-2">Chessboard Styles</div>
           <div class="grid grid-cols-2 gap-1.5" id="theme-picker">
             <button data-theme="green" class="theme-btn btn-chess-dark active py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
@@ -1052,6 +1891,14 @@
             <button data-theme="midnight" class="theme-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <span class="w-4 h-4 rounded-sm overflow-hidden grid grid-cols-2 shrink-0 border border-black/30"><span class="bg-[#3d4454]"></span><span class="bg-[#1e222b]"></span><span class="bg-[#1e222b]"></span><span class="bg-[#3d4454]"></span></span>
               <span class="truncate">Midnight</span>
+            </button>
+            <button data-theme="aero" class="theme-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-sm overflow-hidden grid grid-cols-2 shrink-0 border border-white/40"><span class="bg-[#e8f9ff]"></span><span class="bg-[#38bdf8]"></span><span class="bg-[#38bdf8]"></span><span class="bg-[#e8f9ff]"></span></span>
+              <span class="truncate">Aero Aqua</span>
+            </button>
+            <button data-theme="emerald" class="theme-btn btn-chess-dark py-1.5 px-2.5 rounded-lg flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <span class="w-4 h-4 rounded-sm overflow-hidden grid grid-cols-2 shrink-0 border border-white/30"><span class="bg-[#e6fffa]"></span><span class="bg-[#10b981]"></span><span class="bg-[#10b981]"></span><span class="bg-[#e6fffa]"></span></span>
+              <span class="truncate">Aero Meadow</span>
             </button>
           </div>
 
@@ -1109,6 +1956,14 @@
               <span id="piece-size-val" class="text-[#9c9a95]">88%</span>
             </div>
             <input id="range-piece-size" type="range" min="72" max="98" value="88" class="w-full accent-[#81b64c] cursor-pointer" />
+          </div>
+
+          <div class="mt-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-[#e8e6e3] mb-1">
+              <span>Board Corner Roundness</span>
+              <span id="board-radius-val" class="text-[#9c9a95]">6px</span>
+            </div>
+            <input id="range-board-radius" type="range" min="0" max="24" value="6" class="w-full accent-[#81b64c] cursor-pointer" />
           </div>
         </div>
 
@@ -1189,9 +2044,7 @@
   <!-- Floating Drag Ghost -->
   <div id="drag-ghost"></div>
 
-  <!-- Dual Toasts: Your Left (Bottom-Left) & Opponent's Left (Top-Right, Flipped 180°) -->
-  <div id="toast" class="chess-toast"></div>
-  <div id="toast-opp" class="chess-toast"></div>
+
 
   <script>
     (() => {
@@ -1407,6 +2260,34 @@
         return { wK: w.K, wQ: w.Q, wR: w.R, wB: w.B, wN: w.N, wP: w.P, bK: b.K, bQ: b.Q, bR: b.R, bB: b.B, bN: b.N, bP: b.P };
       }
 
+      // Overpowered Omni Piece ("O") — Radiant 8-Point Cosmic Star Crown
+      PIECE_SVGS.wO = `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="wOmniGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="55%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </radialGradient>
+        </defs>
+        <circle cx="22.5" cy="22.5" r="19" fill="url(#wOmniGlow)" opacity="0.28"/>
+        <polygon points="22.5,3 26.8,14.2 38,10.5 31.3,20.5 42,22.5 31.3,24.5 38,34.5 26.8,30.8 22.5,42 18.2,30.8 7,34.5 13.7,24.5 3,22.5 13.7,20.5 7,10.5 18.2,14.2" fill="#ffffff" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="22.5" cy="22.5" r="7.2" fill="#f59e0b" stroke="#1c1917" stroke-width="1.6"/>
+        <circle cx="22.5" cy="22.5" r="3.2" fill="#fef9c3"/>
+      </svg>`;
+      PIECE_SVGS.bO = `<svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="bOmniGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e879f9"/>
+            <stop offset="60%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </radialGradient>
+        </defs>
+        <circle cx="22.5" cy="22.5" r="19" fill="url(#bOmniGlow)" opacity="0.35"/>
+        <polygon points="22.5,3 26.8,14.2 38,10.5 31.3,20.5 42,22.5 31.3,24.5 38,34.5 26.8,30.8 22.5,42 18.2,30.8 7,34.5 13.7,24.5 3,22.5 13.7,20.5 7,10.5 18.2,14.2" fill="#1e1b2e" stroke="#f5f3ff" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="22.5" cy="22.5" r="7.2" fill="#a855f7" stroke="#fde047" stroke-width="1.6"/>
+        <circle cx="22.5" cy="22.5" r="3.2" fill="#fef08a"/>
+      </svg>`;
+
       const PIECE_SETS = {
         neo: PIECE_SVGS,
         modern: buildModernSet(),
@@ -1420,8 +2301,8 @@
         return set[code] || PIECE_SETS.neo[code] || '';
       }
 
-      const PIECE_VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9, K: 0 };
-      const PIECE_NAMES = { K: 'King', Q: 'Queen', R: 'Rook', B: 'Bishop', N: 'Knight', P: 'Pawn' };
+      const PIECE_VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9, O: 25, K: 0 };
+      const PIECE_NAMES = { K: 'King', Q: 'Queen', R: 'Rook', B: 'Bishop', N: 'Knight', P: 'Pawn', O: 'Omni' };
       const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
       const THEMES = {
@@ -1434,7 +2315,9 @@
         bubblegum: { light: '#f8e1e7', dark: '#d97293', hlLight: '#ffe082', hlDark: '#e6a85c', selLight: '#ffe082', selDark: '#e6a85c' },
         crimson:   { light: '#f2dcd8', dark: '#a6443e', hlLight: '#ffd580', hlDark: '#d68247', selLight: '#ffd580', selDark: '#d68247' },
         dark:      { light: '#9e9e9e', dark: '#525252', hlLight: '#c9c97b', hlDark: '#8c8c42', selLight: '#c9c97b', selDark: '#8c8c42' },
-        midnight:  { light: '#3d4454', dark: '#1e222b', hlLight: '#4e6e58', hlDark: '#2f4a39', selLight: '#567861', selDark: '#365441' }
+        midnight:  { light: '#3d4454', dark: '#1e222b', hlLight: '#4e6e58', hlDark: '#2f4a39', selLight: '#567861', selDark: '#365441' },
+        aero:      { light: '#e8f9ff', dark: '#38bdf8', hlLight: '#fef08a', hlDark: '#34d399', selLight: '#fde047', selDark: '#22c55e' },
+        emerald:   { light: '#ecfdf5', dark: '#10b981', hlLight: '#fef08a', hlDark: '#84cc16', selLight: '#fde047', selDark: '#65a30d' }
       };
 
       const STANDARD_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1';
@@ -1560,6 +2443,15 @@
         lastMove: null,      // { from: {r,c}, to: {r,c} }
         history: [],         // Stack of snapshots for Undo
         redoStack: [],       // Stack of snapshots for Redo
+        matchFrames: [],
+        replay: {
+          active: false,
+          playing: false,
+          index: 0,
+          speedIdx: 1, // 0: 0.5x (1500ms), 1: 1x (850ms), 2: 2x (420ms)
+          timer: null,
+          savedLive: null
+        },
         moves: [],           // Move log strings
         activeTool: 'pointer', // 'pointer' | 'eraser' | 'wQ' | 'bN' ...
         soundOn: true,
@@ -1579,9 +2471,14 @@
           roomCode: '',
           clientId: 'c_' + Math.random().toString(36).slice(2, 10),
           seat: 'any', // 'any' | 'w' | 'b'
+          hostSeat: 'any', // synced from Host: 'any' | 'w' | 'b'
+          boardRev: 0, // increments on every new game / custom map load
+          hasSyncedOnce: false,
           seq: 0,
           lastEventId: '',
           pollTimer: null,
+          joinRetryTimer: null,
+          relayReconnectTimer: null,
           polling: false,
           applyingRemote: false,
           peerConnected: false,
@@ -1592,10 +2489,25 @@
           conn: null,
           bc: null,
           p2pRetryTimer: null,
+          sse: null,
+          relayWs: null,
+          seenIds: new Set(),
+          joinedAt: 0,
           transport: '', // 'p2p' | 'relay' | 'local'
           p2pReady: false,
-          errorCount: 0
+          errorCount: 0,
+          debugTimer: null,
+          dbgP2P: 'Idle',
+          dbgWS: 'Idle',
+          dbgHTTP: 'Idle',
+          dbgSent: 0,
+          dbgRecv: 0,
+          dbgLogs: []
         },
+        uiStyle: 'classic', // 'classic' | 'frutiger' | 'liquid'
+        bgStyle: 'bg-chess-dark',
+        customBg: '#302e2b',
+        boardRadius: 6,
         theme: 'green',
         pieceSet: 'neo',
         pieceSkin: 'neo',
@@ -1612,8 +2524,16 @@
         pendingPromo: null,  // { r, c, color }
         rulesMode: 'illegal', // 'illegal' | 'legal'
         illegalMoveNotify: true,
+        fogOfWar: false,
+        activeTab: 'play',
+        chatMessages: [],
+        mittensLive: true,
+        lastEvalCp: 0,
         enPassantTarget: null, // { r, c } or null
         castlingRights: { wK: true, wQ: true, bK: true, bQ: true },
+        endScreenDismissedKey: null,
+        startedWithWKing: true,
+        startedWithBKing: true,
         checkStatus: { wCheck: false, bCheck: false, wMate: false, bMate: false, stalemate: false, wKing: null, bKing: null },
         // Optional clock
         clockBaseSeconds: 0, // 0 = off
@@ -1640,7 +2560,7 @@
           for (const ch of rows[r]) {
             if (/[1-8]/.test(ch)) {
               for (let k = 0; k < parseInt(ch, 10); k++) row.push(null);
-            } else if (/[prnbqkPRNBQK]/.test(ch)) {
+            } else if (/[prnbqkoPRNBQKO]/.test(ch)) {
               const color = ch === ch.toUpperCase() ? 'w' : 'b';
               row.push(color + ch.toUpperCase());
             } else {
@@ -1724,13 +2644,50 @@
         return `${bRank}/pppppppp/8/8/8/8/PPPPPPPP/${wRank} w - - 0 1`;
       }
 
+      function generateChaosFEN() {
+        const pool = ['Q', 'R', 'R', 'B', 'B', 'N', 'N', 'P'];
+        const pick = () => pool[Math.floor(Math.random() * pool.length)];
+        const back = [];
+        for (let i = 0; i < 8; i++) back.push(i === 4 ? 'K' : pick());
+        const pawns = [];
+        for (let i = 0; i < 8; i++) pawns.push(Math.random() < 0.25 ? pick() : 'P');
+        const wBack = back.join('');
+        const wPawns = pawns.join('');
+        return `${wBack.toLowerCase()}/${wPawns.toLowerCase()}/8/8/8/8/${wPawns}/${wBack} w - - 0 1`;
+      }
+
+      function getFogVisibleSquares() {
+        if (!state.fogOfWar) return null;
+        // In online multiplayer with a locked seat, always show YOUR seat's vision; otherwise show current turn's vision
+        const viewColor = (state.mp.connected && state.mp.seat !== 'any') ? state.mp.seat : state.turn;
+        const visible = new Set();
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const p = state.board[r][c];
+            if (!p || p[0] !== viewColor) continue;
+            visible.add(`${r},${c}`);
+            const moves = getStandardMovesForSquare(state.board, r, c);
+            for (const m of moves) visible.add(`${m.r},${m.c}`);
+            // Pawns also see 1 square diagonally forward even if empty
+            if (p[1] === 'P') {
+              const dir = viewColor === 'w' ? -1 : 1;
+              if (r + dir >= 0 && r + dir < 8) {
+                if (c - 1 >= 0) visible.add(`${r + dir},${c - 1}`);
+                if (c + 1 < 8) visible.add(`${r + dir},${c + 1}`);
+              }
+            }
+          }
+        }
+        return visible;
+      }
+
       // =========================================================================
       // CAPTURED PIECES & MATERIAL CALCULATION
       // =========================================================================
       function getMaterialStats() {
         const startCounts = { P: 8, N: 2, B: 2, R: 2, Q: 1, K: 1 };
-        const wCounts = { P: 0, N: 0, B: 0, R: 0, Q: 0, K: 0 };
-        const bCounts = { P: 0, N: 0, B: 0, R: 0, Q: 0, K: 0 };
+        const wCounts = { P: 0, N: 0, B: 0, R: 0, Q: 0, O: 0, K: 0 };
+        const bCounts = { P: 0, N: 0, B: 0, R: 0, Q: 0, O: 0, K: 0 };
 
         for (let r = 0; r < 8; r++) {
           for (let c = 0; c < 8; c++) {
@@ -1749,7 +2706,8 @@
           for (let i = 0; i < Math.max(0, startCounts[t] - wCounts[t]); i++) capturedByBlack.push('w' + t);
         }
 
-        let wScore = 0, bScore = 0;
+        let wScore = wCounts.O * PIECE_VALUES.O;
+        let bScore = bCounts.O * PIECE_VALUES.O;
         for (const t of order) {
           wScore += wCounts[t] * PIECE_VALUES[t];
           bScore += bCounts[t] * PIECE_VALUES[t];
@@ -1767,12 +2725,8 @@
         el.textContent = msg;
         el.classList.add('show');
         if (oppEl) {
-          if (!state.botEnabled) {
-            oppEl.textContent = msg;
-            oppEl.classList.add('show');
-          } else {
-            oppEl.classList.remove('show');
-          }
+          oppEl.textContent = msg;
+          oppEl.classList.add('show');
         }
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
@@ -1946,6 +2900,12 @@
             nr += dr; nc += dc;
           }
         }
+        // Overpowered Omni attacks every other square on the entire board!
+        for (let rr = 0; rr < 8; rr++) {
+          for (let cc = 0; cc < 8; cc++) {
+            if ((rr !== r || cc !== c) && board[rr][cc] === byColor + 'O') return true;
+          }
+        }
         return false;
       }
 
@@ -2005,6 +2965,15 @@
           addSlide([[-1,0],[1,0],[0,-1],[0,1]]);
         } else if (type === 'Q') {
           addSlide([[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]]);
+        } else if (type === 'O') {
+          for (let nr = 0; nr < 8; nr++) {
+            for (let nc = 0; nc < 8; nc++) {
+              if (nr === r && nc === c) continue;
+              const occ = board[nr][nc];
+              if (!occ) targets.push({ r: nr, c: nc, capture: false });
+              else if (occ[0] === enemy) targets.push({ r: nr, c: nc, capture: true });
+            }
+          }
         } else if (type === 'K') {
           for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
@@ -2173,6 +3142,7 @@
           }
         }
 
+        const preEvalCp = evalBoard(state.board) / 100;
         pushHistory();
         let target = state.board[toR][toC];
         let castled = null; // 'O-O' or 'O-O-O'
@@ -2255,15 +3225,24 @@
         const pLetter = piece[1] === 'P' ? '' : piece[1];
         const cap = (target || wasEnPassant) ? '×' : '→';
         const moveText = castled ? `${castled}${suffix}` : `${pLetter}${sqName(fromR, fromC)}${cap}${sqName(finalToR, finalToC)}${wasEnPassant ? ' e.p.' : ''}${suffix}`;
+        const postEvalCp = evalBoard(state.board) / 100;
+        // Eval loss from mover's perspective
+        const evalDelta = color === 'w' ? (postEvalCp - preEvalCp) : (preEvalCp - postEvalCp);
         state.moves.push({
           color,
           text: moveText,
           piece,
-          illegal: !!illegalReason
+          illegal: !!illegalReason,
+          evalAfter: postEvalCp,
+          evalDelta
         });
 
+        const kingEaten = (target === 'wK' || target === 'bK');
         let moveNotice = null;
-        if (oppInMate) {
+        if (kingEaten) {
+          playSound('checkmate');
+          showToast(`King Captured! ${color === 'w' ? state.whiteName : state.blackName} wins!`);
+        } else if (oppInMate) {
           playSound('checkmate');
           showToast(`Checkmate! ${color === 'w' ? state.whiteName : state.blackName} wins!`);
         } else if (state.checkStatus.stalemate) {
@@ -2290,11 +3269,15 @@
         } else if ((state.askPromo || state.rulesMode === 'legal') && piece[1] === 'P' && ((piece[0] === 'w' && finalToR === 0) || (piece[0] === 'b' && finalToR === 7))) {
           state.pendingPromo = { r: finalToR, c: finalToC, color: piece[0] };
           showPromoModal(piece[0]);
-        } else if (state.autoFlip && !state.botEnabled) {
+        } else if (state.autoFlip && !state.botEnabled && !(state.mp.connected && state.mp.seat !== 'any')) {
           state.flipped = !state.flipped;
         }
 
+        recordMatchFrame(moveText);
         renderAll();
+        if (state.mittensLive) {
+          mittensCommentOnLastMove(illegalReason, oppInMate, oppInCheck);
+        }
         if (!state.pendingPromo) {
           mpBroadcastState('move', moveNotice);
           maybeTriggerBotMove();
@@ -2353,7 +3336,7 @@
             state.pendingPromo = null;
             modal.classList.add('hidden');
             playSound('place');
-            if (state.autoFlip && !state.botEnabled) state.flipped = !state.flipped;
+            if (state.autoFlip && !state.botEnabled && !(state.mp.connected && state.mp.seat !== 'any')) state.flipped = !state.flipped;
             renderAll();
             mpBroadcastState('promo');
             maybeTriggerBotMove();
@@ -2388,6 +3371,7 @@
           const hints = getHintTargets(state.selectedSq.r, state.selectedSq.c);
           for (const h of hints) hintMap.set(`${h.r},${h.c}`, h.capture);
         }
+        const fogVisible = getFogVisibleSquares();
 
         for (let dispR = 0; dispR < 8; dispR++) {
           for (let dispC = 0; dispC < 8; dispC++) {
@@ -2446,8 +3430,11 @@
               }
             }
 
+            const isFogged = fogVisible && !fogVisible.has(`${r},${c}`);
+            if (isFogged) sq.classList.add('fog-hidden');
+
             const piece = state.board[r][c];
-            if (piece) {
+            if (piece && !isFogged) {
               const pDiv = document.createElement('div');
               pDiv.className = 'piece-el';
               pDiv.dataset.color = piece[0];
@@ -2621,7 +3608,8 @@
             const num = Math.floor(i / 2) + 1;
             const m1 = state.moves[i];
             const m2 = state.moves[i + 1];
-            html += `<div class="move-row grid grid-cols-[36px_1fr_1fr] items-center px-3 py-1.5 border-b border-[#32302d]/60">
+            const isLatestRow = (i + 2 >= state.moves.length);
+            html += `<div class="move-row ${isLatestRow ? 'move-row-latest' : ''} grid grid-cols-[36px_1fr_1fr] items-center px-3 py-1.5 border-b border-[#32302d]/60">
               <span class="text-[#8b8984] font-semibold">${num}.</span>
               <span class="flex items-center gap-1.5 ${m1.illegal ? 'text-red-300' : 'text-[#f0eee9]'} truncate">
                 <span class="w-4 h-4 shrink-0">${getPieceSVG(m1.piece)}</span>
@@ -2666,13 +3654,93 @@
         });
       }
 
+      function getGameOverInfo() {
+        const cs = state.checkStatus;
+        // Only treat missing King as "King Captured" if that side STARTED with a King (prevents false win in Pawn Horde!)
+        const wKingMissing = state.startedWithWKing && !cs.wKing && state.moves.length > 0 && state.activeTool === 'pointer';
+        const bKingMissing = state.startedWithBKing && !cs.bKing && state.moves.length > 0 && state.activeTool === 'pointer';
+        // In Pawn Horde (White started with no King), Black wins if all White pieces are wiped out
+        if (!state.startedWithWKing && state.moves.length > 0 && state.activeTool === 'pointer') {
+          let wAny = false;
+          for (let r = 0; r < 8 && !wAny; r++) for (let c = 0; c < 8; c++) if (state.board[r][c] && state.board[r][c][0] === 'w') { wAny = true; break; }
+          if (!wAny) return { key: `horde-b-${state.moves.length}`, winner: 'b', title: `${state.blackName} Wins!`, subtitle: 'Horde Eliminated', score: '0 - 1' };
+        }
+
+        if (wKingMissing && !bKingMissing) {
+          return { key: `eat-w-${state.moves.length}`, winner: 'b', title: `${state.blackName} Wins!`, subtitle: 'by King Capture', score: '0 - 1' };
+        }
+        if (bKingMissing && !wKingMissing) {
+          return { key: `eat-b-${state.moves.length}`, winner: 'w', title: `${state.whiteName} Wins!`, subtitle: 'by King Capture', score: '1 - 0' };
+        }
+        if (cs.wMate) {
+          return { key: `mate-w-${state.moves.length}`, winner: 'b', title: `${state.blackName} Wins!`, subtitle: 'by Checkmate', score: '0 - 1' };
+        }
+        if (cs.bMate) {
+          return { key: `mate-b-${state.moves.length}`, winner: 'w', title: `${state.whiteName} Wins!`, subtitle: 'by Checkmate', score: '1 - 0' };
+        }
+        if (cs.stalemate) {
+          return { key: `stale-${state.moves.length}`, winner: 'draw', title: 'Draw!', subtitle: 'by Stalemate', score: '½ - ½' };
+        }
+        return null;
+      }
+
+      function renderEndScreen() {
+        const modal = document.getElementById('end-modal');
+        if (!modal) return;
+        const info = getGameOverInfo();
+        if (!info) {
+          if (state.replay && state.replay.active) stopMatchReplay(true);
+        state.endScreenDismissedKey = null;
+        if (!state.mp.applyingRemote) state.mp.boardRev += 1;
+        resetMatchFrames();
+          modal.classList.add('hidden');
+          return;
+        }
+        if (state.endScreenDismissedKey === info.key) {
+          modal.classList.add('hidden');
+          return;
+        }
+
+        document.getElementById('end-title').textContent = info.title;
+        document.getElementById('end-subtitle').textContent = info.subtitle;
+        document.getElementById('end-score').textContent = info.score;
+        document.getElementById('end-w-name').textContent = state.whiteName;
+        document.getElementById('end-b-name').textContent = state.blackName;
+        document.getElementById('end-w-icon').innerHTML = getPieceSVG('wK');
+        document.getElementById('end-b-icon').innerHTML = getPieceSVG('bK');
+        const fullMoves = Math.ceil(state.moves.length / 2);
+        document.getElementById('end-stats').textContent = `${state.moves.length} move${state.moves.length === 1 ? '' : 's'} (${fullMoves} turn${fullMoves === 1 ? '' : 's'})`;
+
+        const trophy = document.getElementById('end-trophy');
+        if (info.winner === 'draw') {
+          trophy.textContent = '🤝';
+          trophy.className = 'w-12 h-12 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-2xl shadow-lg';
+        } else {
+          trophy.textContent = '👑';
+          trophy.className = 'w-12 h-12 rounded-full bg-[#38462b] border-2 border-[#81b64c] flex items-center justify-center text-2xl shadow-lg';
+        }
+
+        // Stop clocks on Game Over
+        if (state.clockRunning) {
+          state.clockRunning = false;
+          stopClockInterval();
+        }
+        modal.classList.remove('hidden');
+      }
+
       function renderStatusHeader() {
         const dot = document.getElementById('status-dot');
         const title = document.getElementById('status-title');
         const pill = document.getElementById('status-pill');
         const cs = state.checkStatus;
+        const over = getGameOverInfo();
 
-        if (cs.wMate || cs.bMate) {
+        if (over && over.subtitle === 'by King Capture') {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0';
+          title.textContent = over.title;
+          pill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-600 text-white shrink-0';
+          pill.textContent = 'KING EATEN';
+        } else if (cs.wMate || cs.bMate) {
           dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-ping shrink-0';
           title.textContent = cs.wMate ? 'Black Wins by Checkmate!' : 'White Wins by Checkmate!';
           pill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-600 text-white shrink-0';
@@ -2723,11 +3791,16 @@
         } else if (cs.wMate) {
           pct = 0; text = 'M'; whiteAdv = false;
         } else {
-          const cp = evalBoard(state.board) / 100;
+          let raw = evalBoard(state.board);
+          // Exclude King base value (20000) in kingless variants like Pawn Horde so eval stays accurate!
+          if (!cs.wKing && cs.bKing) raw += ENGINE_VALS.K;
+          else if (!cs.bKing && cs.wKing) raw -= ENGINE_VALS.K;
+          const cp = raw / 100;
           whiteAdv = cp >= 0;
           const clamped = Math.max(-10, Math.min(10, cp));
           pct = 50 + (clamped / 10) * 45;
-          text = Math.abs(cp).toFixed(1);
+          const absCp = Math.abs(cp);
+          text = absCp >= 99 ? '99+' : (absCp >= 10 ? Math.round(absCp).toString() : absCp.toFixed(1));
         }
 
         fill.style.height = `${pct}%`;
@@ -2750,6 +3823,7 @@
         renderMoveHistory();
         renderFEN();
         renderToolBanner();
+        renderEndScreen();
       }
 
       // =========================================================================
@@ -2783,7 +3857,14 @@
 
       boardEl.addEventListener('pointerdown', e => {
         ensureAudio();
+        if (e.isPrimary === false) return;
+        if (dragState && dragState.pointerId !== undefined && dragState.pointerId !== e.pointerId) return;
+        if (state.replay && state.replay.active) {
+          showToast('Exit Replay (✕) to resume playing');
+          return;
+        }
         if (state.botThinking) return;
+        if (e.pointerType === 'touch') e.preventDefault();
         const sq = getSquareFromPoint(e.clientX, e.clientY);
         if (!sq) return;
 
@@ -2861,6 +3942,8 @@
         const pieceEl = sqEl ? sqEl.querySelector('.piece-el') : null;
 
         dragState = {
+          pointerId: e.pointerId,
+          pointerType: e.pointerType || 'mouse',
           fromR: sq.r,
           fromC: sq.c,
           piece: clickedPiece,
@@ -2877,13 +3960,16 @@
       });
 
       boardEl.addEventListener('pointermove', e => {
-        if (!dragState) return;
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
+        if (dragState.pointerType === 'touch') e.preventDefault();
         const dist = Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY);
-        if (!dragState.isDragging && dist > 5) {
+        const dragThreshold = dragState.pointerType === 'touch' ? 9 : 5;
+        if (!dragState.isDragging && dist > dragThreshold) {
           dragState.isDragging = true;
           const sqSize = boardEl.getBoundingClientRect().width / 8;
-          dragGhost.style.width = `${sqSize * 0.92}px`;
-          dragGhost.style.height = `${sqSize * 0.92}px`;
+          const ghostScale = dragState.pointerType === 'touch' ? 1.05 : 0.92;
+          dragGhost.style.width = `${sqSize * ghostScale}px`;
+          dragGhost.style.height = `${sqSize * ghostScale}px`;
           dragGhost.innerHTML = getPieceSVG(dragState.piece);
           const topColor = state.flipped ? 'w' : 'b';
           dragGhost.classList.toggle('ghost-upside-down', state.flipOpponentPieces && dragState.piece[0] === topColor);
@@ -2892,10 +3978,11 @@
         }
 
         if (dragState.isDragging) {
+          const touchOffsetY = dragState.pointerType === 'touch' ? -36 : 0;
           dragGhost.style.left = `${e.clientX}px`;
-          dragGhost.style.top = `${e.clientY}px`;
+          dragGhost.style.top = `${e.clientY + touchOffsetY}px`;
           clearDragHover();
-          const overSq = getSquareFromPoint(e.clientX, e.clientY);
+          const overSq = getSquareFromPoint(e.clientX, e.clientY + touchOffsetY);
           if (overSq) {
             const targetEl = boardEl.querySelector(`.square[data-r="${overSq.r}"][data-c="${overSq.c}"]`);
             if (targetEl) targetEl.classList.add('drag-over');
@@ -2926,7 +4013,7 @@
           return;
         }
 
-        if (!dragState) return;
+        if (!dragState || e.pointerId !== dragState.pointerId) return;
         const ds = dragState;
         dragState = null;
 
@@ -2935,7 +4022,8 @@
         if (ds.sourceEl) ds.sourceEl.classList.remove('dragging-source');
 
         if (ds.isDragging) {
-          const dropSq = getSquareFromPoint(e.clientX, e.clientY);
+          const touchOffsetY = ds.pointerType === 'touch' ? -36 : 0;
+          const dropSq = getSquareFromPoint(e.clientX, e.clientY + touchOffsetY);
           if (!dropSq) {
             if (state.rulesMode === 'illegal') {
               // Dragged completely off the board -> remove piece in Illegal Mode!
@@ -2978,8 +4066,17 @@
       // SIDEBAR TABS & CONTROLS
       // =========================================================================
       function switchTab(tabName) {
+        state.activeTab = tabName;
+        if (tabName === 'chat') {
+          const dot = document.getElementById('nav-chat-badge');
+          if (dot) dot.classList.add('hidden');
+          const fsDot = document.getElementById('fs-chat-badge');
+          if (fsDot) fsDot.classList.add('hidden');
+        }
         const tabs = {
           play: { nav: 'nav-play', panel: 'panel-play' },
+          chat: { nav: 'nav-chat', panel: 'panel-chat' },
+          coach: { nav: 'nav-coach', panel: 'panel-coach' },
           multiplayer: { nav: 'nav-multiplayer', panel: 'panel-multiplayer' },
           pieces: { nav: 'nav-pieces', panel: 'panel-pieces' },
           settings: { nav: 'nav-settings', panel: 'panel-settings' }
@@ -2989,6 +4086,11 @@
           const panelEl = document.getElementById(v.panel);
           const active = k === tabName;
           panelEl.classList.toggle('hidden', !active);
+          if (active) {
+            panelEl.classList.remove('panel-animate-in');
+            void panelEl.offsetWidth;
+            panelEl.classList.add('panel-animate-in');
+          }
           if (active) {
             navEl.classList.add('bg-[#383632]', 'text-white', 'nav-active');
             navEl.classList.remove('text-[#b0aea9]');
@@ -3000,13 +4102,19 @@
       }
 
       document.getElementById('nav-play').addEventListener('click', () => switchTab('play'));
+      document.getElementById('nav-chat').addEventListener('click', () => switchTab('chat'));
+      document.getElementById('nav-coach').addEventListener('click', () => switchTab('coach'));
+      document.getElementById('btn-open-coach').addEventListener('click', () => {
+        switchTab('coach');
+        runMittensPositionAnalysis(true);
+      });
       document.getElementById('nav-multiplayer').addEventListener('click', () => switchTab('multiplayer'));
       document.getElementById('nav-pieces').addEventListener('click', () => switchTab('pieces'));
       document.getElementById('nav-settings').addEventListener('click', () => switchTab('settings'));
 
       // Build Spare Piece Buttons
       function renderSparePieces() {
-        const types = ['K', 'Q', 'R', 'B', 'N', 'P'];
+        const types = ['K', 'Q', 'R', 'B', 'N', 'P', 'O'];
         const wCont = document.getElementById('spare-white');
         const bCont = document.getElementById('spare-black');
         wCont.innerHTML = '';
@@ -3014,9 +4122,13 @@
 
         const makeBtn = (code) => {
           const btn = document.createElement('button');
-          btn.className = 'spare-btn p-1.5 rounded-lg bg-[#302e2b] flex items-center justify-center aspect-square cursor-pointer';
+          const tileCls = code[0] === 'b' ? 'spare-black-tile' : 'bg-[#302e2b]';
+          const omniRing = code[1] === 'O' ? ' ring-1 ring-amber-400/80' : '';
+          btn.className = `spare-btn ${tileCls}${omniRing} p-1 rounded-lg flex items-center justify-center aspect-square cursor-pointer`;
           btn.dataset.tool = code;
-          btn.title = `${code[0] === 'w' ? 'White' : 'Black'} ${PIECE_NAMES[code[1]]}`;
+          btn.title = code[1] === 'O'
+            ? `${code[0] === 'w' ? 'White' : 'Black'} Omni (OP — moves to ANY square!)`
+            : `${code[0] === 'w' ? 'White' : 'Black'} ${PIECE_NAMES[code[1]]}`;
           btn.innerHTML = `<div class="w-full h-full">${getPieceSVG(code)}</div>`;
           btn.addEventListener('click', () => {
             state.activeTool = code;
@@ -3121,6 +4233,9 @@
         state.hintMove = null;
         state.moves = [];
         state.enPassantTarget = null;
+        state.startedWithWKing = !!findKing(parsed.board, 'w');
+        state.startedWithBKing = !!findKing(parsed.board, 'b');
+        state.endScreenDismissedKey = null;
         state.castlingRights = {
           wK: parsed.board[7][4] === 'wK' && parsed.board[7][7] === 'wR',
           wQ: parsed.board[7][4] === 'wK' && parsed.board[7][0] === 'wR',
@@ -3151,12 +4266,12 @@
         const hintEl = document.getElementById('mode-hint-text');
 
         if (mode === 'illegal') {
-          btnIllegal.className = 'py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#81b64c] text-white shadow-sm';
-          btnLegal.className = 'py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white';
+          btnIllegal.className = 'w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#81b64c] text-white shadow-sm text-center';
+          btnLegal.className = 'w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white text-center';
           hintEl.innerHTML = '<strong class="text-white">Illegal Mode:</strong> Move any White or Black piece anywhere, anytime. Drag off-board to delete.';
         } else {
-          btnLegal.className = 'py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#3b82f6] text-white shadow-sm';
-          btnIllegal.className = 'py-1.5 px-2 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white';
+          btnLegal.className = 'w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer bg-[#3b82f6] text-white shadow-sm text-center';
+          btnIllegal.className = 'w-full py-1.5 pl-2.5 pr-7 rounded-md text-xs font-extrabold transition cursor-pointer text-[#b0aea9] hover:text-white text-center';
           hintEl.innerHTML = '<strong class="text-white">Legal Mode:</strong> Strict chess rules &amp; turns. Only legal moves allowed (en passant, castling, check &amp; mate).';
           state.activeTool = 'pointer';
           state.pendingPromo = null;
@@ -3219,10 +4334,50 @@
       document.getElementById('preset-kings').addEventListener('click', () => { if (!guardHostOnly('load presets')) loadPosition('4k3/8/8/8/8/8/8/4K3 w - - 0 1', 'Kings only setup loaded', 'Host loaded Kings Only'); });
       document.getElementById('preset-empty').addEventListener('click', () => { if (!guardHostOnly('clear the board')) loadPosition('8/8/8/8/8/8/8/8 w - - 0 1', 'Board cleared', 'Host cleared the board'); });
 
+      // Custom Board Variants
+      document.getElementById('variant-queens').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('qqqqkqqq/qqqqqqqq/8/8/8/8/QQQQQQQQ/QQQQKQQQ w - - 0 1', 'All Queens loaded!', 'Host started All Queens!');
+      });
+      document.getElementById('variant-horde').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('rnbqkbnr/pppppppp/8/1PP2PP1/PPPPPPPP/PPPPPPPP/PPPPPPPP/PPPPPPPP w - - 0 1', 'Pawn Horde loaded!', 'Host started Pawn Horde!');
+      });
+      document.getElementById('variant-knights').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('rnnqknnr/pppppppp/8/8/8/8/PPPPPPPP/RNNQKNNR w - - 0 1', '4-Knight Rush loaded!', 'Host started 4-Knight Rush!');
+      });
+      document.getElementById('variant-peasant').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('1nn1k1n1/4p3/8/8/8/8/PPPPPPPP/4K3 w - - 0 1', "Peasants' Revolt loaded!", "Host started Peasants' Revolt!");
+      });
+      document.getElementById('variant-upside').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('RNBQKBNR/PPPPPPPP/8/8/8/8/pppppppp/rnbqkbnr w - - 0 1', 'Upside-Down Chess loaded!', 'Host started Upside-Down Chess!');
+      });
+      document.getElementById('variant-chaos').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition(generateChaosFEN(), 'Chaos Shuffle loaded!', 'Host started Chaos Shuffle!');
+      });
+      document.getElementById('variant-omni').addEventListener('click', () => {
+        if (!guardHostOnly('load a variant')) loadPosition('rnbokbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBOKBNR w KQkq - 0 1', '✨ Omni Battle loaded!', 'Host started Omni Battle!');
+      });
+
+      // Fog of War Toggle
+      document.getElementById('chk-fog-war').addEventListener('change', e => {
+        if (guardHostOnly('toggle Fog of War')) {
+          e.target.checked = state.fogOfWar;
+          return;
+        }
+        state.fogOfWar = e.target.checked;
+        renderBoard();
+        const msg = state.fogOfWar ? 'Fog of War ON' : 'Fog of War OFF';
+        showToast(msg);
+        if (state.mp.connected && state.mp.isHost) {
+          mpBroadcastState('host_change', `Host turned ${state.fogOfWar ? 'ON' : 'OFF'} Fog of War`);
+        }
+      });
+
       // Manual Turn Toggle
       document.getElementById('btn-toggle-turn').addEventListener('click', () => {
+        if (guardHostOnly('switch the active turn')) return;
         state.turn = state.turn === 'w' ? 'b' : 'w';
         renderPlayerBars();
+        mpBroadcastState('turn');
       });
 
       // Clicking either clock switches active turn & starts clock
@@ -3231,6 +4386,7 @@
         state.turn = state.turn === 'w' ? 'b' : 'w';
         startClockIfEnabled();
         renderPlayerBars();
+        mpBroadcastState('turn');
       };
       document.getElementById('top-clock').addEventListener('click', handleClockClick);
       document.getElementById('bottom-clock').addEventListener('click', handleClockClick);
@@ -3281,6 +4437,90 @@
         state.askPromo = e.target.checked;
       });
 
+      // Mode & Variant Info Modal
+      const INFO_DESCRIPTIONS = {
+        illegal: {
+          title: 'Illegal Mode (Free Sandbox)',
+          body: 'Move any White or Black piece to any square, anytime—even out of turn, capturing your own pieces, or dragging pieces off the board to delete them. Turn on Illegal Alerts to get a ⚠️ warning whenever a move breaks standard chess rules!'
+        },
+        legal: {
+          title: 'Legal Mode (Standard Rules)',
+          body: 'Strict tournament chess rules: players alternate turns and can only make legal moves—including castling, en passant, mandatory pawn promotion, pin protection, checkmate, and stalemate detection.'
+        },
+        fog: {
+          title: 'Fog of War',
+          body: 'You can only see squares your pieces occupy or can move to—everything else is hidden under mist (styled to match Classic, Frutiger Aero, or Liquid Glass!). In Multiplayer, each device sees only its own side’s vision. Capture the enemy King to win!'
+        },
+        queens: {
+          title: '👑 All Queens',
+          body: 'Every pawn, rook, knight, and bishop is replaced with a Queen! Both sides command 15 Queens and 1 King for total tactical chaos.'
+        },
+        horde: {
+          title: '⚔️ Pawn Horde',
+          body: 'White commands a massive wave of 36 Pawns (with no King) trying to overwhelm Black’s standard full army. White wins by checkmating or capturing Black’s King; Black wins by wiping out every White pawn.'
+        },
+        knights: {
+          title: '🐴 4-Knight Rush',
+          body: 'Both armies trade their Bishops for extra Knights (4 Knights and 2 Queens/Rooks-style chaos). Great for wild fork traps!'
+        },
+        peasant: {
+          title: '🛡️ Peasants’ Revolt',
+          body: 'White starts with 8 Pawns and a King against Black’s 3 Knights, 1 Pawn, and a King. Can the pawn wall survive the cavalry?'
+        },
+        upside: {
+          title: '🙃 Upside-Down Chess',
+          body: 'Both armies start on the opposite side of the board! Pawns are already 1 step away from promotion on move 1—race to promote or survive!'
+        },
+        omni: {
+          title: '✨ Omni Battle (OP Piece)',
+          body: 'Each side’s Queen is replaced by an overpowered Omni piece! The Omni can teleport to ANY empty or enemy square on the entire board in one move, jumping over every piece. You can also place extra Omnis from the Pieces tab.'
+        },
+        chaos: {
+          title: '🎲 Chaos Shuffle',
+          body: 'Generates a mirrored random army of Queens, Rooks, Bishops, Knights, and Pawns on both ranks every time you click it.'
+        }
+      };
+
+      const closeInfoModal = () => document.getElementById('info-modal').classList.add('hidden');
+      document.getElementById('info-modal-close').addEventListener('click', closeInfoModal);
+      document.getElementById('info-modal-ok').addEventListener('click', closeInfoModal);
+      document.getElementById('info-modal').addEventListener('click', e => {
+        if (e.target.id === 'info-modal') closeInfoModal();
+      });
+
+      document.querySelectorAll('.info-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const item = INFO_DESCRIPTIONS[btn.dataset.info];
+          if (!item) return;
+          document.getElementById('info-modal-title').textContent = item.title;
+          document.getElementById('info-modal-body').textContent = item.body;
+          document.getElementById('info-modal').classList.remove('hidden');
+        });
+      });
+
+      // End Screen Modal Buttons
+      document.getElementById('end-btn-rematch').addEventListener('click', () => {
+        if (guardHostOnly('start a New Game')) return;
+        state.endScreenDismissedKey = null;
+        document.getElementById('end-modal').classList.add('hidden');
+        state.botReqId++;
+        state.botThinking = false;
+        state.hintMove = null;
+        loadPosition(STANDARD_FEN, 'New game started', 'Host started a New Game');
+        maybeTriggerBotMove();
+      });
+      document.getElementById('end-btn-undo').addEventListener('click', () => {
+        state.endScreenDismissedKey = null;
+        document.getElementById('end-modal').classList.add('hidden');
+        doUndo();
+      });
+      document.getElementById('end-btn-view').addEventListener('click', () => {
+        const info = getGameOverInfo();
+        if (info) state.endScreenDismissedKey = info.key;
+        document.getElementById('end-modal').classList.add('hidden');
+      });
+
       // Keep Pawn button in promo modal
       document.getElementById('promo-keep-pawn').addEventListener('click', () => {
         state.pendingPromo = null;
@@ -3295,6 +4535,10 @@
       function savePrefs() {
         try {
           localStorage.setItem('chessmanual_prefs_v1', JSON.stringify({
+            uiStyle: state.uiStyle,
+            bgStyle: state.bgStyle,
+            customBg: state.customBg,
+            boardRadius: state.boardRadius,
             theme: state.theme,
             lightSq: document.getElementById('color-light-sq').value,
             darkSq: document.getElementById('color-dark-sq').value,
@@ -3386,6 +4630,73 @@
         if (!skipSave) savePrefs();
       }
 
+      const BG_CLASSES = ['bg-chess-dark', 'bg-frutiger-sky', 'bg-liquid-aurora', 'bg-midnight-nebula', 'bg-sunset-glow', 'bg-forest-mist', 'bg-espresso', 'bg-pure-black'];
+
+      function applyBackground(bgClass, skipSave = false) {
+        state.bgStyle = bgClass;
+        document.body.style.background = '';
+        BG_CLASSES.forEach(c => document.body.classList.remove(c));
+        if (bgClass && bgClass !== 'custom') {
+          document.body.classList.add(bgClass);
+        }
+        document.querySelectorAll('.bg-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.bg === bgClass);
+        });
+        if (!skipSave) savePrefs();
+      }
+
+      function applyCustomBackground(hex, skipSave = false) {
+        state.bgStyle = 'custom';
+        state.customBg = hex;
+        BG_CLASSES.forEach(c => document.body.classList.remove(c));
+        document.body.style.background = hex;
+        document.getElementById('color-custom-bg').value = hex;
+        document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('active'));
+        if (!skipSave) savePrefs();
+      }
+
+      function applyUiStyle(styleName, skipSave = false, autoMatchBg = false) {
+        state.uiStyle = styleName;
+        document.body.classList.remove('ui-frutiger', 'ui-liquid');
+        if (styleName === 'frutiger') {
+          document.body.classList.add('ui-frutiger');
+          if (autoMatchBg) {
+            applyBackground('bg-frutiger-sky', true);
+            applyTheme('aero', true);
+            applyBoardRadius(14, true);
+          }
+        } else if (styleName === 'liquid') {
+          document.body.classList.add('ui-liquid');
+          if (autoMatchBg) {
+            applyBackground('bg-liquid-aurora', true);
+            applyBoardRadius(16, true);
+          }
+        } else if (autoMatchBg) {
+          applyBackground('bg-chess-dark', true);
+          applyTheme('green', true);
+          applyBoardRadius(6, true);
+        }
+        document.querySelectorAll('.uistyle-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.uistyle === styleName);
+        });
+        if (!skipSave) {
+          boardWrapper.classList.remove('ui-morphing');
+          void boardWrapper.offsetWidth;
+          boardWrapper.classList.add('ui-morphing');
+          savePrefs();
+        }
+      }
+
+      function applyBoardRadius(px, skipSave = false) {
+        state.boardRadius = px;
+        document.documentElement.style.setProperty('--board-radius', `${px}px`);
+        const valEl = document.getElementById('board-radius-val');
+        const rngEl = document.getElementById('range-board-radius');
+        if (valEl) valEl.textContent = `${px}px`;
+        if (rngEl) rngEl.value = px;
+        if (!skipSave) savePrefs();
+      }
+
       function applyBoardFrame(framed, skipSave = false) {
         state.boardFramed = framed;
         boardWrapper.classList.toggle('board-framed', framed);
@@ -3394,9 +4705,24 @@
       }
 
       // Fullscreen Board Mode (Works cleanly in Canvas + tries native Fullscreen API)
+      function toggleFsChat(forceOpen) {
+        const shouldOpen = typeof forceOpen === 'boolean'
+          ? forceOpen
+          : !document.body.classList.contains('fs-chat-open');
+        document.body.classList.toggle('fs-chat-open', shouldOpen);
+        if (shouldOpen) {
+          switchTab('chat');
+          const dot = document.getElementById('nav-chat-badge');
+          if (dot) dot.classList.add('hidden');
+          const fsDot = document.getElementById('fs-chat-badge');
+          if (fsDot) fsDot.classList.add('hidden');
+        }
+      }
+
       function setFullscreen(on) {
         state.fullscreen = on;
         document.body.classList.toggle('board-fullscreen', on);
+        if (!on) document.body.classList.remove('fs-chat-open');
         try {
           if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) {
             document.documentElement.requestFullscreen().catch(() => {});
@@ -3408,11 +4734,21 @@
 
       document.getElementById('btn-fullscreen-rail').addEventListener('click', () => setFullscreen(!state.fullscreen));
       document.getElementById('btn-fullscreen-board').addEventListener('click', () => setFullscreen(!state.fullscreen));
+      document.getElementById('fs-chat').addEventListener('click', () => toggleFsChat());
+      document.getElementById('btn-chat-fs-close').addEventListener('click', () => toggleFsChat(false));
       document.getElementById('fs-exit').addEventListener('click', () => setFullscreen(false));
       document.getElementById('fs-undo').addEventListener('click', doUndo);
       document.getElementById('fs-redo').addEventListener('click', doRedo);
       document.getElementById('fs-flip').addEventListener('click', flipBoard);
-      document.getElementById('fs-reset').addEventListener('click', () => loadPosition(STANDARD_FEN, 'New game started'));
+      document.getElementById('fs-reset').addEventListener('click', () => {
+        if (!guardHostOnly('start a New Game')) loadPosition(STANDARD_FEN, 'New game started', 'Host started a New Game');
+      });
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && state.fullscreen) {
+          state.fullscreen = false;
+          document.body.classList.remove('board-fullscreen', 'fs-chat-open');
+        }
+      });
 
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3437,7 +4773,18 @@
       document.querySelectorAll('.skin-btn').forEach(btn => {
         btn.addEventListener('click', () => applyPieceSkin(btn.dataset.skin));
       });
+      document.querySelectorAll('.uistyle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyUiStyle(btn.dataset.uistyle, false, true);
+          showToast(`UI Style: ${btn.textContent.trim()}`);
+        });
+      });
+      document.querySelectorAll('.bg-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyBackground(btn.dataset.bg));
+      });
+      document.getElementById('color-custom-bg').addEventListener('input', e => applyCustomBackground(e.target.value));
       document.getElementById('range-piece-size').addEventListener('input', e => applyPieceSize(parseInt(e.target.value, 10)));
+      document.getElementById('range-board-radius').addEventListener('input', e => applyBoardRadius(parseInt(e.target.value, 10)));
       document.querySelectorAll('.anim-btn').forEach(btn => {
         btn.addEventListener('click', () => applyAnimSpeed(parseInt(btn.dataset.anim, 10)));
       });
@@ -3538,7 +4885,7 @@
           [ 20, 30, 10,  0,  0, 10, 30, 20]
         ]
       };
-      const ENGINE_VALS = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+      const ENGINE_VALS = { P: 100, N: 320, B: 330, R: 500, Q: 900, O: 2500, K: 20000 };
 
       function evalBoard(board) {
         let score = 0;
@@ -3547,7 +4894,8 @@
             const p = board[r][c];
             if (!p) continue;
             const type = p[1];
-            const val = ENGINE_VALS[type] + (p[0] === 'w' ? PST[type][r][c] : PST[type][7 - r][c]);
+            const pstVal = PST[type] ? (p[0] === 'w' ? PST[type][r][c] : PST[type][7 - r][c]) : 0;
+            const val = (ENGINE_VALS[type] || 0) + pstVal;
             score += p[0] === 'w' ? val : -val;
           }
         }
@@ -3877,6 +5225,35 @@
         return `https://ntfy.sh/chessmanual_v2_${code.toLowerCase()}`;
       }
 
+      function mpDebugLog(msg) {
+        const t = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.mp.dbgLogs.push(`[${t}] ${msg}`);
+        if (state.mp.dbgLogs.length > 20) state.mp.dbgLogs.shift();
+        updateMpDebugUI();
+      }
+
+      function updateMpDebugUI() {
+        const p2pEl = document.getElementById('dbg-p2p');
+        const wsEl = document.getElementById('dbg-ws');
+        const httpEl = document.getElementById('dbg-http');
+        const pktsEl = document.getElementById('dbg-pkts');
+        const logEl = document.getElementById('mp-debug-log');
+        const hintEl = document.getElementById('mp-debug-hint');
+        if (p2pEl) p2pEl.textContent = state.mp.dbgP2P || 'Idle';
+        if (wsEl) wsEl.textContent = state.mp.dbgWS || 'Idle';
+        if (httpEl) httpEl.textContent = state.mp.dbgHTTP || 'Idle';
+        if (pktsEl) pktsEl.textContent = `Sent ${state.mp.dbgSent} · Recv ${state.mp.dbgRecv}`;
+        if (logEl) {
+          logEl.textContent = state.mp.dbgLogs.length ? state.mp.dbgLogs.join('\n') : 'Waiting for logs…';
+          logEl.scrollTop = logEl.scrollHeight;
+        }
+        if (hintEl) {
+          hintEl.textContent = state.mp.peerConnected
+            ? 'Connected! Debug available anytime.'
+            : 'Auto-opens if not connected in 5s';
+        }
+      }
+
       function updateMpUI() {
         const connected = state.mp.connected;
         document.getElementById('mp-disconnected').classList.toggle('hidden', connected);
@@ -3892,7 +5269,7 @@
         const peerText = document.getElementById('mp-peer-text');
         const detail = document.getElementById('mp-conn-detail');
 
-        const transportLabel = state.mp.transport === 'ws' ? 'Your Server' : (state.mp.transport === 'p2p' ? 'Direct P2P' : (state.mp.transport === 'local' ? 'Same Device' : 'Cloud Relay'));
+        const transportLabel = state.mp.transport === 'ws' ? 'Your Server' : (state.mp.transport === 'p2p' ? 'Direct P2P' : (state.mp.transport === 'local' ? 'Same Device' : 'Live Stream'));
 
         if (!connected) {
           badge.textContent = 'Offline';
@@ -3936,9 +5313,28 @@
           }
         }
 
+        const guestSeatLocked = state.mp.connected && !state.mp.isHost && (state.mp.hostSeat === 'w' || state.mp.hostSeat === 'b');
         document.querySelectorAll('.mp-seat-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.seat === state.mp.seat);
+          const isAct = btn.dataset.seat === state.mp.seat;
+          btn.classList.toggle('active', isAct);
+          btn.disabled = guestSeatLocked && !isAct;
+          btn.classList.toggle('opacity-40', guestSeatLocked && !isAct);
+          btn.classList.toggle('cursor-not-allowed', guestSeatLocked && !isAct);
         });
+        const seatDesc = document.getElementById('mp-seat-desc');
+        if (seatDesc) {
+          if (guestSeatLocked) {
+            const hostCol = state.mp.hostSeat === 'w' ? 'White' : 'Black';
+            const myCol = state.mp.seat === 'w' ? 'White' : 'Black';
+            seatDesc.innerHTML = `Host picked <strong>${hostCol}</strong> — you are automatically locked to <strong>${myCol}</strong>.`;
+          } else if (state.mp.connected && state.mp.isHost && (state.mp.seat === 'w' || state.mp.seat === 'b')) {
+            const myCol = state.mp.seat === 'w' ? 'White' : 'Black';
+            const oppCol = state.mp.seat === 'w' ? 'Black' : 'White';
+            seatDesc.innerHTML = `You're <strong>${myCol}</strong> — your opponent is automatically locked to <strong>${oppCol}</strong>.`;
+          } else {
+            seatDesc.innerHTML = 'Host picks a side and the opponent is automatically locked to the opposite color (or pick <strong>Both / Free</strong>).';
+          }
+        }
       }
 
       function isGuestLocked() {
@@ -3955,6 +5351,7 @@
 
       async function mpDispatchPayload(payload) {
         if (!state.mp.connected) return;
+        state.mp.dbgSent += 1;
         let sentViaFastPath = false;
 
         // 0. First-party Server WebSocket (when hosted on Node server)
@@ -3978,21 +5375,31 @@
           try { state.mp.bc.postMessage(payload); } catch (e) {}
         }
 
-        // 3. Safe HTTPS Relay fallback (only when Direct P2P is not yet open)
-        if (!sentViaFastPath) {
+        // 3. Safe HTTPS Relay fallback (always send critical handshakes/map loads if Node WS isn't active)
+        const isCritical = payload.kind === 'guest_join' || payload.kind === 'host_sync' || payload.kind === 'load' || payload.kind === 'host_change' || payload.kind === 'sync';
+        const hasNodeWs = !!(state.mp.ws && state.mp.ws.readyState === 1);
+        if (!sentViaFastPath || (isCritical && !hasNodeWs)) {
           try {
             const controller = new AbortController();
-            const t = setTimeout(() => controller.abort(), 3500);
+            const t = setTimeout(() => controller.abort(), 4500);
             const res = await fetch(getMpTopicUrl(state.mp.roomCode), {
               method: 'POST',
               body: JSON.stringify(payload),
               signal: controller.signal
             });
             clearTimeout(t);
-            if (res.ok) state.mp.errorCount = 0;
-            else state.mp.errorCount++;
+            if (res.ok) {
+              state.mp.errorCount = 0;
+              state.mp.dbgHTTP = `POST ${res.status} OK`;
+            } else {
+              state.mp.errorCount++;
+              state.mp.dbgHTTP = `POST Err ${res.status}`;
+              mpDebugLog(`Relay POST ${payload.kind} failed (${res.status})`);
+            }
           } catch (e) {
             state.mp.errorCount++;
+            state.mp.dbgHTTP = 'POST Blocked/Timeout';
+            mpDebugLog(`Relay POST ${payload.kind} blocked/timeout`);
           }
         }
         updateMpUI();
@@ -4004,16 +5411,23 @@
         const payload = {
           sender: state.mp.clientId,
           seq: state.mp.seq,
+          boardRev: state.mp.boardRev,
+          ts: Date.now(),
           kind,
           notice,
           fen: boardToFEN(state.board, state.turn),
+          turn: state.turn,
           lastMove: state.lastMove,
           rulesMode: state.rulesMode,
           illegalMoveNotify: state.illegalMoveNotify,
+          fogOfWar: state.fogOfWar,
           hostLock: state.mp.hostLock,
+          hostSeat: state.mp.isHost ? state.mp.seat : state.mp.hostSeat,
+          startedWithWKing: state.startedWithWKing,
+          startedWithBKing: state.startedWithBKing,
           clockBaseSeconds: state.clockBaseSeconds,
           theme: state.theme,
-          moves: state.moves.slice(-80),
+          moves: state.moves.slice(-40).map(m => ({ color: m.color, text: m.text, piece: m.piece, illegal: !!m.illegal })),
           enPassantTarget: state.enPassantTarget,
           castlingRights: state.castlingRights
         };
@@ -4022,14 +5436,31 @@
 
       async function mpSendSignal(kind, extra = {}) {
         if (!state.mp.connected) return;
-        await mpDispatchPayload({ sender: state.mp.clientId, kind, ...extra });
+        await mpDispatchPayload({ sender: state.mp.clientId, ts: Date.now(), kind, ...extra });
       }
 
       function mpApplyRemotePayload(data, viaTransport = 'relay') {
         if (!data || data.sender === state.mp.clientId) return;
+        const msgKey = `${data.sender}_${data.kind}_${data.boardRev || 0}_${data.seq || 0}_${data.ts || 0}`;
+        if (state.mp.seenIds.has(msgKey)) return;
+        state.mp.seenIds.add(msgKey);
+        if (state.mp.seenIds.size > 300) {
+          const first = state.mp.seenIds.values().next().value;
+          state.mp.seenIds.delete(first);
+        }
 
+        state.mp.dbgRecv += 1;
+        if (state.mp.debugTimer) {
+          clearTimeout(state.mp.debugTimer);
+          state.mp.debugTimer = null;
+        }
         const wasConnected = state.mp.peerConnected;
         state.mp.peerConnected = true;
+        if (!wasConnected) mpDebugLog(`Connected via ${viaTransport} (${data.kind})`);
+        if (state.mp.joinRetryTimer) {
+          clearInterval(state.mp.joinRetryTimer);
+          state.mp.joinRetryTimer = null;
+        }
         if (!state.mp.transport || viaTransport === 'p2p') state.mp.transport = viaTransport;
         if (!wasConnected) {
           playSound('place');
@@ -4037,7 +5468,9 @@
         }
 
         if (data.kind === 'guest_join') {
-          mpBroadcastState('host_sync');
+          if (state.mp.isHost) {
+            mpBroadcastState('host_sync');
+          }
           updateMpUI();
           return;
         }
@@ -4054,12 +5487,28 @@
           updateMpUI();
           return;
         }
+        if (data.kind === 'chat' && data.text) {
+          receiveChatMessage(data.fromName || 'Opponent', data.text, false);
+          return;
+        }
 
         const parsed = parseFEN(data.fen || '');
         if (!parsed) return;
 
+        // Monotonic ordering guard: prevent delayed relay/poll packets from rewinding moves or turns
+        const incomingRev = typeof data.boardRev === 'number' ? data.boardRev : state.mp.boardRev;
+        const incomingSeq = typeof data.seq === 'number' ? data.seq : 0;
+        const isForceSync = data.kind === 'sync' || data.kind === 'load' || ((data.kind === 'host_sync' || data.kind === 'host_init') && !state.mp.hasSyncedOnce);
+        if (!isForceSync) {
+          if (incomingRev < state.mp.boardRev) return;
+          if (incomingRev === state.mp.boardRev && incomingSeq > 0 && incomingSeq < state.mp.seq) return;
+        }
+
         state.mp.applyingRemote = true;
-        state.mp.seq = Math.max(state.mp.seq, data.seq || 0);
+        state.mp.hasSyncedOnce = true;
+        const mapChanged = incomingRev > state.mp.boardRev || data.kind === 'load';
+        state.mp.boardRev = Math.max(state.mp.boardRev, incomingRev);
+        state.mp.seq = Math.max(state.mp.seq, incomingSeq);
 
         if (data.lastMove && state.animSpeed > 0 && data.kind === 'move') {
           state.pendingAnimations = [{
@@ -4071,17 +5520,45 @@
         }
 
         state.board = parsed.board;
-        state.turn = parsed.turn;
+        state.turn = (data.turn === 'w' || data.turn === 'b') ? data.turn : parsed.turn;
         state.lastMove = data.lastMove || null;
         if (Array.isArray(data.moves)) state.moves = data.moves;
         state.enPassantTarget = data.enPassantTarget || null;
         if (data.castlingRights) state.castlingRights = { ...data.castlingRights };
+        if (typeof data.startedWithWKing === 'boolean') state.startedWithWKing = data.startedWithWKing;
+        else if (mapChanged) state.startedWithWKing = !!findKing(parsed.board, 'w');
+        if (typeof data.startedWithBKing === 'boolean') state.startedWithBKing = data.startedWithBKing;
+        else if (mapChanged) state.startedWithBKing = !!findKing(parsed.board, 'b');
+        if (mapChanged) {
+          state.arrows = [];
+          state.markedSquares.clear();
+          state.endScreenDismissedKey = null;
+        }
         if (typeof data.hostLock === 'boolean') {
           state.mp.hostLock = data.hostLock;
+        }
+        // Auto-lock Guest to opposite color when Host selects White or Black
+        if (data.hostSeat && (data.hostSeat === 'w' || data.hostSeat === 'b' || data.hostSeat === 'any')) {
+          state.mp.hostSeat = data.hostSeat;
+          if (!state.mp.isHost) {
+            if (data.hostSeat === 'w') {
+              state.mp.seat = 'b';
+              state.flipped = true;
+            } else if (data.hostSeat === 'b') {
+              state.mp.seat = 'w';
+              state.flipped = false;
+            } else if (data.kind === 'host_change') {
+              state.mp.seat = 'any';
+            }
+          }
         }
         if (typeof data.illegalMoveNotify === 'boolean') {
           state.illegalMoveNotify = data.illegalMoveNotify;
           document.getElementById('chk-illegal-notify').checked = data.illegalMoveNotify;
+        }
+        if (typeof data.fogOfWar === 'boolean') {
+          state.fogOfWar = data.fogOfWar;
+          document.getElementById('chk-fog-war').checked = data.fogOfWar;
         }
         if (data.rulesMode && data.rulesMode !== state.rulesMode) {
           setRulesMode(data.rulesMode, true);
@@ -4092,8 +5569,15 @@
         if (data.theme && data.theme !== 'custom' && THEMES[data.theme] && data.theme !== state.theme) {
           applyTheme(data.theme, true);
         }
+        if (state.replay && state.replay.active) stopMatchReplay(true);
+        if (mapChanged || state.matchFrames.length === 0) resetMatchFrames();
+        else if (data.kind === 'move' || data.kind === 'promo') {
+          const lastMoveTxt = (state.moves && state.moves.length > 0) ? state.moves[state.moves.length - 1].text : '';
+          recordMatchFrame(lastMoveTxt);
+        }
         state.selectedSq = null;
         state.hintMove = null;
+        updateCheckStatus();
         playSound(data.notice && data.notice.includes('Illegal Move') ? 'illegal' : 'move');
         renderAll();
         updateMpUI();
@@ -4103,13 +5587,105 @@
         state.mp.applyingRemote = false;
       }
 
+      function mpStartSSE(cleanCode) {
+        if (state.mp.debugTimer) {
+          clearTimeout(state.mp.debugTimer);
+          state.mp.debugTimer = null;
+        }
+        if (state.mp.relayReconnectTimer) {
+          clearTimeout(state.mp.relayReconnectTimer);
+          state.mp.relayReconnectTimer = null;
+        }
+        if (state.mp.relayWs) {
+          try { state.mp.relayWs.close(); } catch (e) {}
+          state.mp.relayWs = null;
+        }
+        if (state.mp.sse) {
+          try { state.mp.sse.close(); } catch (e) {}
+          state.mp.sse = null;
+        }
+
+        // Primary Fast Relay: Live WebSocket to ntfy.sh (no client-clock since param -> zero clock-skew drops!)
+        let wsStarted = false;
+        try {
+          const rws = new WebSocket(`wss://ntfy.sh/chessmanual_v2_${cleanCode.toLowerCase()}/ws`);
+          state.mp.relayWs = rws;
+          wsStarted = true;
+          state.mp.dbgWS = 'Connecting…';
+          rws.onopen = () => {
+            state.mp.errorCount = 0;
+            state.mp.dbgWS = 'Open (Live)';
+            mpDebugLog('Relay WS opened');
+            if (state.mp.pollTimer) {
+              clearInterval(state.mp.pollTimer);
+              state.mp.pollTimer = setInterval(mpPollOnce, 6000);
+            }
+            // Trigger fresh handshake once live socket is open
+            if (state.mp.connected && !state.mp.isHost && !state.mp.peerConnected) {
+              mpSendSignal('guest_join');
+            }
+            updateMpUI();
+          };
+          rws.onmessage = (ev) => {
+            try {
+              const evt = JSON.parse(ev.data);
+              if (evt.event === 'message' && evt.message) {
+                if (evt.id) state.mp.lastEventId = evt.id;
+                const data = JSON.parse(evt.message);
+                mpApplyRemotePayload(data, 'relay');
+              }
+            } catch (e) {}
+          };
+          rws.onclose = () => {
+            if (state.mp.connected && state.mp.roomCode === cleanCode && state.mp.relayWs === rws) {
+              state.mp.relayWs = null;
+              state.mp.relayReconnectTimer = setTimeout(() => {
+                if (state.mp.connected && state.mp.roomCode === cleanCode) mpStartSSE(cleanCode);
+              }, 1500);
+            }
+          };
+          rws.onerror = () => {
+            state.mp.dbgWS = 'Error / Blocked';
+            mpDebugLog('Relay WS error -> trying SSE fallback');
+            if (!state.mp.sse) mpStartSSEFallback(cleanCode);
+          };
+        } catch (e) { wsStarted = false; }
+
+        if (!wsStarted) mpStartSSEFallback(cleanCode);
+      }
+
+      function mpStartSSEFallback(cleanCode) {
+        if (typeof EventSource === 'undefined') return;
+        try {
+          const es = new EventSource(`${getMpTopicUrl(cleanCode)}/sse`);
+          state.mp.sse = es;
+          es.onopen = () => {
+            state.mp.errorCount = 0;
+            if (state.mp.connected && !state.mp.isHost && !state.mp.peerConnected) {
+              mpSendSignal('guest_join');
+            }
+            updateMpUI();
+          };
+          es.onmessage = (ev) => {
+            try {
+              const evt = JSON.parse(ev.data);
+              if (evt.event === 'message' && evt.message) {
+                if (evt.id) state.mp.lastEventId = evt.id;
+                const data = JSON.parse(evt.message);
+                mpApplyRemotePayload(data, 'relay');
+              }
+            } catch (e) {}
+          };
+        } catch (e) {}
+      }
+
       async function mpPollOnce() {
         if (!state.mp.connected || state.mp.polling) return;
-        // Skip HTTPS polling once Direct P2P is connected!
-        if (state.mp.conn && state.mp.conn.open) return;
+        // Skip HTTPS polling once Direct P2P or Node WS is connected!
+        if ((state.mp.conn && state.mp.conn.open) || (state.mp.ws && state.mp.ws.readyState === 1)) return;
         state.mp.polling = true;
         try {
-          const sinceParam = state.mp.lastEventId ? state.mp.lastEventId : '5m';
+          const sinceParam = state.mp.lastEventId ? state.mp.lastEventId : '15s';
           const url = `${getMpTopicUrl(state.mp.roomCode)}/json?poll=1&since=${encodeURIComponent(sinceParam)}`;
           const controller = new AbortController();
           const t = setTimeout(() => controller.abort(), 3500);
@@ -4150,9 +5726,25 @@
       }
 
       function mpCleanupTransports() {
+        if (state.mp.relayWs) {
+          try { state.mp.relayWs.close(); } catch (e) {}
+          state.mp.relayWs = null;
+        }
+        if (state.mp.relayReconnectTimer) {
+          clearTimeout(state.mp.relayReconnectTimer);
+          state.mp.relayReconnectTimer = null;
+        }
+        if (state.mp.joinRetryTimer) {
+          clearInterval(state.mp.joinRetryTimer);
+          state.mp.joinRetryTimer = null;
+        }
         if (state.mp.pollTimer) {
           clearInterval(state.mp.pollTimer);
           state.mp.pollTimer = null;
+        }
+        if (state.mp.sse) {
+          try { state.mp.sse.close(); } catch (e) {}
+          state.mp.sse = null;
         }
         if (state.mp.p2pRetryTimer) {
           clearInterval(state.mp.p2pRetryTimer);
@@ -4183,11 +5775,22 @@
           try { state.mp.conn.close(); } catch (e) {}
         }
         state.mp.conn = conn;
+        state.mp.p2pAttemptAt = Date.now();
         conn.on('open', () => {
           state.mp.peerConnected = true;
           state.mp.transport = 'p2p';
+          state.mp.dbgP2P = 'Connected!';
+          if (state.mp.debugTimer) { clearTimeout(state.mp.debugTimer); state.mp.debugTimer = null; }
+          mpDebugLog('Direct P2P DataChannel open!');
           state.mp.errorCount = 0;
-          // Stop HTTPS polling now that instant Direct P2P is live
+          if (state.mp.p2pRetryTimer) {
+            clearInterval(state.mp.p2pRetryTimer);
+            state.mp.p2pRetryTimer = null;
+          }
+          if (state.mp.joinRetryTimer) {
+            clearInterval(state.mp.joinRetryTimer);
+            state.mp.joinRetryTimer = null;
+          }
           if (state.mp.pollTimer) {
             clearInterval(state.mp.pollTimer);
             state.mp.pollTimer = null;
@@ -4204,14 +5807,26 @@
         conn.on('data', data => {
           mpApplyRemotePayload(data, 'p2p');
         });
+        conn.on('error', () => {
+          if (state.mp.conn === conn && !conn.open) {
+            state.mp.conn = null;
+            state.mp.p2pAttemptAt = 0;
+          }
+        });
         conn.on('close', () => {
           if (state.mp.connected && state.mp.conn === conn) {
             state.mp.conn = null;
-            state.mp.peerConnected = false;
-            state.mp.transport = '';
+            state.mp.p2pAttemptAt = 0;
+            // Don't wipe peerConnected if the live relay WebSocket is still active
+            if (!state.mp.relayWs || state.mp.relayWs.readyState !== 1) {
+              state.mp.peerConnected = false;
+              state.mp.transport = '';
+              showToast('Friend disconnected — waiting for reconnect…');
+            } else {
+              state.mp.transport = 'relay';
+            }
             updateMpUI();
-            showToast('Friend disconnected — waiting for reconnect…');
-            if (!state.mp.pollTimer) state.mp.pollTimer = setInterval(mpPollOnce, 2600);
+            if (!state.mp.pollTimer) state.mp.pollTimer = setInterval(mpPollOnce, 2500);
           }
         });
       }
@@ -4224,6 +5839,7 @@
             iceServers: [
               { urls: 'stun:stun.l.google.com:19302' },
               { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun2.l.google.com:19302' },
               { urls: 'stun:stun.cloudflare.com:3478' }
             ]
           }
@@ -4231,23 +5847,29 @@
         try {
           const peer = isHost ? new window.Peer(hostPeerId, peerOpts) : new window.Peer(peerOpts);
           state.mp.peer = peer;
+          state.mp.p2pAttemptAt = 0;
 
           const tryGuestConnect = () => {
-            if (!state.mp.connected || isHost) return;
+            if (!state.mp.connected || isHost || peer.destroyed || peer.disconnected) return;
             if (state.mp.conn && state.mp.conn.open) return;
+            // Give an in-progress WebRTC ICE handshake 9 seconds before retrying!
+            if (state.mp.conn && state.mp.p2pAttemptAt && (Date.now() - state.mp.p2pAttemptAt) < 9000) return;
             try {
               const conn = peer.connect(hostPeerId, { reliable: true });
               if (conn) mpAttachP2PConn(conn);
             } catch (e) {}
           };
 
+          state.mp.dbgP2P = 'Signaling…';
           peer.on('open', () => {
             state.mp.p2pReady = true;
+            state.mp.dbgP2P = isHost ? 'Host Ready' : 'Guest Ready';
+            mpDebugLog(`PeerJS ready (${isHost ? 'Host' : 'Guest'})`);
             updateMpUI();
             if (!isHost) {
               tryGuestConnect();
               if (state.mp.p2pRetryTimer) clearInterval(state.mp.p2pRetryTimer);
-              state.mp.p2pRetryTimer = setInterval(tryGuestConnect, 2500);
+              state.mp.p2pRetryTimer = setInterval(tryGuestConnect, 3000);
             }
           });
 
@@ -4256,7 +5878,15 @@
           });
 
           peer.on('error', (err) => {
-            if (err && err.type === 'peer-unavailable') return; // Guest will retry shortly
+            const et = (err && err.type) ? err.type : 'unknown';
+            state.mp.dbgP2P = `Err: ${et}`;
+            mpDebugLog(`PeerJS error: ${et}`);
+            if (et === 'peer-unavailable') {
+              state.mp.conn = null;
+              state.mp.p2pAttemptAt = 0;
+              updateMpDebugUI();
+              return;
+            }
             state.mp.p2pReady = false;
             updateMpUI();
           });
@@ -4283,8 +5913,13 @@
         state.mp.peerConnected = false;
         state.mp.roomCode = clean;
         state.mp.lastEventId = '';
+        state.mp.seenIds.clear();
+        state.mp.joinedAt = Date.now();
         state.mp.errorCount = 0;
         state.mp.seq = 0;
+        state.mp.boardRev = 0;
+        state.mp.hasSyncedOnce = isHost;
+        state.mp.hostSeat = isHost ? state.mp.seat : 'any';
 
         if (state.mp.seat === 'b') state.flipped = true;
         else if (state.mp.seat === 'w') state.flipped = false;
@@ -4337,17 +5972,46 @@
         updateMpUI();
         renderAll();
 
-        // 3. Safe rate-limit-friendly HTTPS Relay fallback (2.6s interval)
+        // 3. Instant real-time SSE push stream + backup poll (zero old-game history!)
+        mpStartSSE(clean);
         if (isHost) {
           mpBroadcastState('host_init');
           showToast(`Room ${clean} ready — share code with your friend!`);
         } else {
+          let joinTries = 0;
           mpSendSignal('guest_join');
-          mpPollOnce();
+          state.mp.joinRetryTimer = setInterval(() => {
+            joinTries += 1;
+            if (!state.mp.connected || state.mp.peerConnected || joinTries >= 14) {
+              clearInterval(state.mp.joinRetryTimer);
+              state.mp.joinRetryTimer = null;
+              return;
+            }
+            mpSendSignal('guest_join');
+          }, 2200);
           showToast(`Joining Room ${clean}…`);
         }
 
-        state.mp.pollTimer = setInterval(mpPollOnce, 2600);
+        state.mp.dbgSent = 0;
+        state.mp.dbgRecv = 0;
+        state.mp.dbgLogs = [];
+        const dbgPanel = document.getElementById('mp-debug-panel');
+        if (dbgPanel) dbgPanel.classList.add('hidden');
+        mpDebugLog(`${isHost ? 'Created' : 'Joining'} Room ${clean}`);
+        mpPollOnce();
+        state.mp.pollTimer = setInterval(mpPollOnce, 2200);
+
+        // Auto-open Debug Panel if still not connected after 5 seconds
+        state.mp.debugTimer = setTimeout(() => {
+          if (state.mp.connected && !state.mp.peerConnected) {
+            const panel = document.getElementById('mp-debug-panel');
+            const title = document.getElementById('mp-debug-title');
+            if (panel) panel.classList.remove('hidden');
+            if (title) title.textContent = '⚠️ Not connected after 5s — Debug';
+            mpDebugLog('5s elapsed with no peer response');
+            showToast('Not connected after 5s — opened Debug in Multiplayer');
+          }
+        }, 5000);
       }
 
       function mpLeaveRoom() {
@@ -4367,9 +6031,25 @@
       // Bind Multiplayer UI
       document.querySelectorAll('.mp-seat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+          const guestSeatLocked = state.mp.connected && !state.mp.isHost && (state.mp.hostSeat === 'w' || state.mp.hostSeat === 'b');
+          if (guestSeatLocked && btn.dataset.seat !== state.mp.seat) {
+            const hostCol = state.mp.hostSeat === 'w' ? 'White' : 'Black';
+            const myCol = state.mp.seat === 'w' ? 'White' : 'Black';
+            showToast(`Host picked ${hostCol} — you're locked to ${myCol}!`);
+            return;
+          }
           state.mp.seat = btn.dataset.seat;
           if (state.mp.seat === 'b') state.flipped = true;
           else if (state.mp.seat === 'w') state.flipped = false;
+          if (state.mp.connected && state.mp.isHost) {
+            state.mp.hostSeat = state.mp.seat;
+            const seatNotice = state.mp.seat === 'w'
+              ? 'Host chose White — you are now Black!'
+              : state.mp.seat === 'b'
+                ? 'Host chose Black — you are now White!'
+                : 'Host unlocked seats (Both / Free)';
+            mpBroadcastState('host_change', seatNotice);
+          }
           updateMpUI();
           renderAll();
         });
@@ -4410,6 +6090,54 @@
 
       document.getElementById('btn-mp-leave').addEventListener('click', mpLeaveRoom);
 
+      document.getElementById('btn-mp-debug-toggle').addEventListener('click', () => {
+        const panel = document.getElementById('mp-debug-panel');
+        if (panel) {
+          panel.classList.toggle('hidden');
+          updateMpDebugUI();
+        }
+      });
+      document.getElementById('btn-mp-debug-close').addEventListener('click', () => {
+        const panel = document.getElementById('mp-debug-panel');
+        if (panel) panel.classList.add('hidden');
+      });
+      document.getElementById('btn-mp-debug-reconnect').addEventListener('click', () => {
+        if (!state.mp.roomCode) return;
+        const code = state.mp.roomCode;
+        const wasHost = state.mp.isHost;
+        mpJoinRoom(code, wasHost);
+        showToast(`Reconnecting to Room ${code}…`);
+      });
+      document.getElementById('btn-mp-debug-test').addEventListener('click', async () => {
+        mpDebugLog('Testing ntfy.sh reachability…');
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4000);
+          const r = await fetch('https://ntfy.sh/v1/health', { signal: ctrl.signal });
+          clearTimeout(t);
+          state.mp.dbgHTTP = r.ok ? 'ntfy.sh OK' : `ntfy.sh ${r.status}`;
+          mpDebugLog(`ntfy.sh health: ${r.status} ${r.ok ? 'OK' : 'FAIL'}`);
+        } catch (e) {
+          state.mp.dbgHTTP = 'ntfy.sh BLOCKED';
+          mpDebugLog('ntfy.sh BLOCKED by Wi-Fi/firewall!');
+        }
+        mpDebugLog(`PeerJS loaded: ${typeof window.Peer === 'function'}, ready: ${state.mp.p2pReady}`);
+        updateMpDebugUI();
+      });
+      document.getElementById('btn-mp-debug-copy').addEventListener('click', () => {
+        const summary = [
+          `Room: ${state.mp.roomCode} (${state.mp.isHost ? 'HOST' : 'GUEST'})`,
+          `P2P: ${state.mp.dbgP2P} | WS: ${state.mp.dbgWS} | HTTP: ${state.mp.dbgHTTP}`,
+          `Packets: Sent ${state.mp.dbgSent}, Recv ${state.mp.dbgRecv}`,
+          ...state.mp.dbgLogs
+        ].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast('Debug log copied!')).catch(() => fallbackCopy(summary));
+        } else {
+          fallbackCopy(summary);
+        }
+      });
+
       document.getElementById('btn-mp-copy-fen').addEventListener('click', () => {
         const fen = boardToFEN(state.board, state.turn);
         document.getElementById('mp-quick-fen').value = fen;
@@ -4425,6 +6153,528 @@
         if (!val) { showToast('Paste a position code first'); return; }
         loadPosition(val, 'Position synced!');
       });
+
+      // =========================================================================
+      // COACH MITTENS ENGINE (Live Commentary, Position Analysis & Game Review)
+      // =========================================================================
+      const MITTENS_QUOTES = {
+        brilliant: [
+          'Meow?! Okay, I did NOT expect a tiny human to find that. Purr-fect!',
+          'Ooh, shiny! Even my whiskers twitched at that move.'
+        ],
+        best: [
+          'Meow. Solid move. Almost as smart as a cat.',
+          'Acceptable. You get one head pat. Keep going.'
+        ],
+        good: [
+          'Not bad, human. My tail is only slightly judging you.',
+          'Purr-etty decent. Let’s see if you can keep it up.'
+        ],
+        inaccuracy: [
+          'Meow... that was a little sloppy. Did a laser pointer distract you?',
+          'Hmm. You had something sharper, kitty sees everything.'
+        ],
+        mistake: [
+          'Uh oh! Meow-stake alert! I’m sharpening my claws right now.',
+          'Did you mean to do that? Because my paws are ready to pounce.'
+        ],
+        blunder: [
+          'MEOWHAHAHA! You just blundered! Thanks for the free treats!',
+          'Oh nooo, you hung material! Don’t worry, I’m just a cute little kitty...'
+        ],
+        illegal: [
+          'Hiss!! That move is ILLEGAL! Good thing we’re in sandbox mode, sneaky human.',
+          'Meow?! Cats don’t follow rules either, so I’ll allow it... barely.'
+        ],
+        mate: [
+          'Game over! Meow-checkmate! Time for a catnap.',
+          'Purr-fect finish! Someone just got outsmarted by whiskers.'
+        ]
+      };
+
+      function pickQuote(cat) {
+        const arr = MITTENS_QUOTES[cat] || MITTENS_QUOTES.good;
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function classifyMoveDelta(moveObj) {
+        if (!moveObj) return { label: 'Ready', cat: 'good', cls: 'bg-[#363430] text-[#d4d2cd]' };
+        if (moveObj.illegal) return { label: '⚠️ Illegal', cat: 'illegal', cls: 'bg-red-500/25 text-red-300 border border-red-500/50' };
+        const d = typeof moveObj.evalDelta === 'number' ? moveObj.evalDelta : 0;
+        if (d >= 2.2) return { label: '!! Brilliant', cat: 'brilliant', cls: 'bg-cyan-500/25 text-cyan-300 border border-cyan-400/50' };
+        if (d >= -0.25) return { label: '★ Best', cat: 'best', cls: 'bg-[#38462b] text-[#b4e380] border border-[#81b64c]/60' };
+        if (d >= -0.75) return { label: '✓ Good', cat: 'good', cls: 'bg-emerald-500/20 text-emerald-300' };
+        if (d >= -1.6) return { label: '?! Inaccuracy', cat: 'inaccuracy', cls: 'bg-amber-500/25 text-amber-300' };
+        if (d >= -3.2) return { label: '? Mistake', cat: 'mistake', cls: 'bg-orange-500/25 text-orange-300' };
+        return { label: '?? Blunder', cat: 'blunder', cls: 'bg-red-600/30 text-red-300 border border-red-500/50' };
+      }
+
+      function mittensCommentOnLastMove(illegalReason, oppInMate, oppInCheck) {
+        const last = state.moves[state.moves.length - 1];
+        if (!last) return;
+        const badgeEl = document.getElementById('coach-badge');
+        const evalEl = document.getElementById('coach-eval');
+        const speechEl = document.getElementById('coach-speech');
+        const bestEl = document.getElementById('coach-best-line');
+        if (!badgeEl || !speechEl) return;
+
+        const info = classifyMoveDelta(last);
+        const cp = typeof last.evalAfter === 'number' ? last.evalAfter : (evalBoard(state.board) / 100);
+        evalEl.textContent = `Eval: ${cp >= 0 ? '+' : ''}${cp.toFixed(1)}`;
+        badgeEl.className = `text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${info.cls}`;
+        badgeEl.textContent = info.label;
+
+        if (oppInMate) {
+          badgeEl.textContent = '# Checkmate!';
+          speechEl.textContent = pickQuote('mate');
+        } else if (illegalReason) {
+          speechEl.textContent = `${pickQuote('illegal')} (${illegalReason})`;
+        } else if (oppInCheck) {
+          speechEl.textContent = `Check! ${pickQuote(info.cat)}`;
+        } else {
+          speechEl.textContent = `${last.text}: ${pickQuote(info.cat)}`;
+        }
+        bestEl.classList.add('hidden');
+      }
+
+      async function runMittensPositionAnalysis(drawArrow = true) {
+        const badgeEl = document.getElementById('coach-badge');
+        const evalEl = document.getElementById('coach-eval');
+        const speechEl = document.getElementById('coach-speech');
+        const bestEl = document.getElementById('coach-best-line');
+        const btn = document.getElementById('btn-coach-analyze');
+
+        btn.disabled = true;
+        btn.textContent = 'Purring…';
+        speechEl.textContent = 'Mittens is staring intently at the board…';
+
+        const fen = boardToFEN(state.board, state.turn);
+        const bothKings = findKing(state.board, 'w') && findKing(state.board, 'b');
+        let result = null;
+        if (bothKings) result = await queryStockfishAPI(fen, 12);
+        if (!result) result = computeLocalBestMove(state.turn, 3, 0);
+
+        btn.disabled = false;
+        btn.textContent = 'Analyze Position';
+
+        if (!result || !result.move) {
+          badgeEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#363430] text-[#d4d2cd]';
+          badgeEl.textContent = 'No Legal Moves';
+          speechEl.textContent = 'Meow. There are no legal moves left in this position!';
+          bestEl.classList.add('hidden');
+          return;
+        }
+
+        const m = result.move;
+        const moveTxt = `${sqName(m.fromR, m.fromC)}→${sqName(m.toR, m.toC)}`;
+        let cpText = '';
+        if (result.mate) {
+          cpText = `Mate in ${Math.abs(result.mate)}`;
+        } else if (typeof result.evalCp === 'number') {
+          cpText = `${result.evalCp >= 0 ? '+' : ''}${result.evalCp.toFixed(2)}`;
+        } else {
+          const localCp = evalBoard(state.board) / 100;
+          cpText = `${localCp >= 0 ? '+' : ''}${localCp.toFixed(2)}`;
+        }
+
+        evalEl.textContent = `Eval: ${cpText}`;
+        badgeEl.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#38462b] text-[#b4e380] border border-[#81b64c]/60';
+        badgeEl.textContent = `${result.source} Analysis`;
+
+        const sideLabel = state.turn === 'w' ? 'White' : 'Black';
+        const advNote = result.mate
+          ? `I smell a forced checkmate in ${Math.abs(result.mate)}! Meow-ha-ha!`
+          : (Math.abs(result.evalCp || 0) < 0.6
+              ? 'Dead even so far. Careful not to drop a piece to a hungry kitty.'
+              : ((result.evalCp || 0) > 0 ? 'White has the upper paw right now!' : 'Black is in control right now!'));
+
+        speechEl.textContent = `${sideLabel} to move. ${advNote}`;
+        bestEl.textContent = `Mittens recommends: ${moveTxt} (${cpText})`;
+        bestEl.classList.remove('hidden');
+
+        if (drawArrow) {
+          state.hintMove = { from: { r: m.fromR, c: m.fromC }, to: { r: m.toR, c: m.toC } };
+          renderBoard();
+        }
+      }
+
+      function runMittensGameReview() {
+        const box = document.getElementById('coach-review-box');
+        const listEl = document.getElementById('review-list');
+        const countsEl = document.getElementById('review-counts');
+        const accWEl = document.getElementById('review-acc-w');
+        const accBEl = document.getElementById('review-acc-b');
+
+        if (state.moves.length === 0) {
+          showToast('Play a few moves first for Game Review!');
+          return;
+        }
+
+        box.classList.remove('hidden');
+        let wScore = 0, wCount = 0, bScore = 0, bCount = 0;
+        const tally = { best: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
+        let html = '';
+
+        state.moves.forEach((m, idx) => {
+          const info = classifyMoveDelta(m);
+          const d = typeof m.evalDelta === 'number' ? m.evalDelta : 0;
+          const moveAcc = m.illegal ? 25 : Math.max(15, Math.min(100, Math.round(100 - Math.max(0, -d) * 18)));
+          if (m.color === 'w') { wScore += moveAcc; wCount++; }
+          else { bScore += moveAcc; bCount++; }
+
+          if (info.cat === 'best' || info.cat === 'brilliant' || info.cat === 'good') tally.best++;
+          else if (info.cat === 'inaccuracy') tally.inaccuracy++;
+          else if (info.cat === 'mistake') tally.mistake++;
+          else tally.blunder++;
+
+          const num = Math.floor(idx / 2) + 1;
+          const prefix = m.color === 'w' ? `${num}.` : `${num}...`;
+          html += `<div class="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#21201d] border border-[#32302d] text-xs">
+            <span class="font-semibold text-white truncate">${prefix} ${m.text}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${info.cls} shrink-0">${info.label}</span>
+          </div>`;
+        });
+
+        accWEl.textContent = wCount ? `${Math.round(wScore / wCount)}%` : '--%';
+        accBEl.textContent = bCount ? `${Math.round(bScore / bCount)}%` : '--%';
+
+        countsEl.innerHTML = `
+          <div class="p-1.5 rounded bg-[#38462b]/60 text-[#b4e380]">★ ${tally.best} Good</div>
+          <div class="p-1.5 rounded bg-amber-500/20 text-amber-300">?! ${tally.inaccuracy} Inacc</div>
+          <div class="p-1.5 rounded bg-orange-500/20 text-orange-300">? ${tally.mistake} Mist</div>
+          <div class="p-1.5 rounded bg-red-500/20 text-red-300">?? ${tally.blunder} Blun</div>
+        `;
+        listEl.innerHTML = html;
+
+        document.getElementById('coach-badge').className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#38462b] text-[#b4e380]';
+        document.getElementById('coach-badge').textContent = 'Review Complete';
+        document.getElementById('coach-speech').textContent = tally.blunder > 0
+          ? `Meow! I counted ${tally.blunder} blunder${tally.blunder > 1 ? 's' : ''}. Want me to show you the best moves?`
+          : 'Purr-fectly clean game! Not a single blunder for this kitty to feast on.';
+      }
+
+      document.getElementById('chk-mittens-live').addEventListener('change', e => {
+        state.mittensLive = e.target.checked;
+      });
+      document.getElementById('btn-coach-analyze').addEventListener('click', () => runMittensPositionAnalysis(true));
+      document.getElementById('btn-coach-review').addEventListener('click', runMittensGameReview);
+
+      // =========================================================================
+      // IN-GAME CHAT ENGINE (Live Multiplayer + Quick Reactions)
+      // =========================================================================
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+
+      function getMyChatName() {
+        if (state.mp.connected && state.mp.seat === 'b') return state.blackName || 'Black';
+        if (state.mp.connected && state.mp.seat === 'w') return state.whiteName || 'White';
+        return state.mp.connected ? (state.mp.isHost ? (state.whiteName || 'Host') : (state.blackName || 'Guest')) : (state.turn === 'w' ? state.whiteName : state.blackName);
+      }
+
+      function renderChatMessages() {
+        const cont = document.getElementById('chat-messages');
+        if (!cont) return;
+        if (state.chatMessages.length === 0) {
+          cont.innerHTML = `<div id="chat-empty" class="h-full flex flex-col items-center justify-center text-center p-4 text-[#8b8984]">
+            <div class="text-2xl mb-1.5">💬</div>
+            <div class="text-xs font-semibold text-[#b0aea9]">No messages yet</div>
+            <div class="text-[11px] mt-1 max-w-[220px]">Send a message or quick reaction below—your opponent sees it live in Multiplayer!</div>
+          </div>`;
+          return;
+        }
+        cont.innerHTML = state.chatMessages.map(m => {
+          const align = m.mine ? 'items-end' : 'items-start';
+          const bubble = m.mine
+            ? 'bg-[#81b64c] text-white rounded-br-sm'
+            : 'bg-[#363430] text-[#f0eee9] border border-[#4a4844] rounded-bl-sm';
+          return `<div class="flex flex-col ${align} gap-0.5 move-row-latest">
+            <span class="text-[10px] font-semibold text-[#9c9a95] px-1">${escapeHTML(m.sender)} · ${m.time}</span>
+            <div class="px-3 py-1.5 rounded-xl text-xs font-medium max-w-[85%] break-words ${bubble}">${escapeHTML(m.text)}</div>
+          </div>`;
+        }).join('');
+        cont.scrollTop = cont.scrollHeight;
+      }
+
+      function receiveChatMessage(senderName, text, mine) {
+        const now = new Date();
+        const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        state.chatMessages.push({ sender: senderName, text, mine, time });
+        if (state.chatMessages.length > 80) state.chatMessages.shift();
+        renderChatMessages();
+        if (!mine) {
+          playSound('place');
+          const chatVisible = state.activeTab === 'chat' && (!state.fullscreen || document.body.classList.contains('fs-chat-open'));
+          if (!chatVisible) {
+            const dot = document.getElementById('nav-chat-badge');
+            if (dot) dot.classList.remove('hidden');
+            const fsDot = document.getElementById('fs-chat-badge');
+            if (fsDot) fsDot.classList.remove('hidden');
+            showToast(`💬 ${senderName}: ${text}`);
+          }
+        }
+      }
+
+      function sendChatMessage(rawText) {
+        const text = String(rawText || '').trim();
+        if (!text) return;
+        const myName = getMyChatName();
+        receiveChatMessage(myName, text, true);
+        if (state.mp.connected) {
+          mpSendSignal('chat', { fromName: myName, text });
+        }
+      }
+
+      document.getElementById('btn-chat-send').addEventListener('click', () => {
+        const inp = document.getElementById('chat-input');
+        sendChatMessage(inp.value);
+        inp.value = '';
+      });
+      document.getElementById('chat-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          sendChatMessage(e.target.value);
+          e.target.value = '';
+        }
+      });
+      const safeChatMenu = document.getElementById('safe-chat-menu');
+      const btnSafeChatToggle = document.getElementById('btn-safe-chat-toggle');
+      const btnSafeChatClose = document.getElementById('btn-safe-chat-close');
+      if (btnSafeChatToggle && safeChatMenu) {
+        btnSafeChatToggle.addEventListener('click', () => {
+          safeChatMenu.classList.toggle('hidden');
+        });
+      }
+      if (btnSafeChatClose && safeChatMenu) {
+        btnSafeChatClose.addEventListener('click', () => {
+          safeChatMenu.classList.add('hidden');
+        });
+      }
+      document.querySelectorAll('.quick-chat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sendChatMessage(btn.dataset.quickchat);
+          if (safeChatMenu) safeChatMenu.classList.add('hidden');
+        });
+      });
+      document.getElementById('btn-chat-clear').addEventListener('click', () => {
+        state.chatMessages = [];
+        renderChatMessages();
+      });
+
+      // iPad Safari Wake / Tab-Switch Instant Multiplayer Reconnect & On-Screen Keyboard Fit
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.mp.connected && state.mp.roomCode) {
+          const wsClosed = !state.mp.relayWs || state.mp.relayWs.readyState > 1;
+          if (wsClosed) mpStartSSE(state.mp.roomCode);
+          mpPollOnce();
+          if (!state.mp.isHost) mpSendSignal('guest_join');
+        }
+      });
+      window.addEventListener('online', () => {
+        if (state.mp.connected && state.mp.roomCode) {
+          mpStartSSE(state.mp.roomCode);
+          mpPollOnce();
+        }
+      });
+      if (window.visualViewport) {
+        const fitFsChatToKeyboard = () => {
+          const sb = document.getElementById('right-sidebar');
+          if (!sb) return;
+          if (document.body.classList.contains('board-fullscreen') && document.body.classList.contains('fs-chat-open')) {
+            const vv = window.visualViewport;
+            const availH = Math.max(220, Math.floor(vv.height - 68));
+            sb.style.maxHeight = `${availH}px`;
+            sb.style.bottom = 'auto';
+            sb.style.height = `${availH}px`;
+          } else {
+            sb.style.maxHeight = '';
+            sb.style.bottom = '';
+            sb.style.height = '';
+          }
+        };
+        window.visualViewport.addEventListener('resize', fitFsChatToKeyboard);
+      }
+
+      // =========================================================================
+      // MATCH AUTOPLAY REPLAY ENGINE
+      // =========================================================================
+      const REPLAY_SPEEDS = [
+        { label: '0.5x', ms: 1500 },
+        { label: '1x',   ms: 850 },
+        { label: '2x',   ms: 420 }
+      ];
+
+      function resetMatchFrames() {
+        state.matchFrames = [{
+          board: cloneBoard(state.board),
+          turn: state.turn,
+          lastMove: null,
+          label: 'Start'
+        }];
+      }
+
+      function recordMatchFrame(label = '') {
+        if (!Array.isArray(state.matchFrames)) state.matchFrames = [];
+        if (state.matchFrames.length === 0) resetMatchFrames();
+        state.matchFrames.push({
+          board: cloneBoard(state.board),
+          turn: state.turn,
+          lastMove: state.lastMove ? { from: { ...state.lastMove.from }, to: { ...state.lastMove.to } } : null,
+          label
+        });
+        if (state.matchFrames.length > 300) state.matchFrames.shift();
+      }
+
+      function renderReplayFrame(idx, animate = true) {
+        const frames = state.matchFrames;
+        if (!frames || frames.length === 0) return;
+        const clamped = Math.max(0, Math.min(frames.length - 1, idx));
+        state.replay.index = clamped;
+        const f = frames[clamped];
+
+        if (animate && f.lastMove && state.animSpeed > 0 && clamped > 0) {
+          state.pendingAnimations = [{
+            fromR: f.lastMove.from.r,
+            fromC: f.lastMove.from.c,
+            toR: f.lastMove.to.r,
+            toC: f.lastMove.to.c
+          }];
+        }
+        state.board = cloneBoard(f.board);
+        state.turn = f.turn;
+        state.lastMove = f.lastMove ? { from: { ...f.lastMove.from }, to: { ...f.lastMove.to } } : null;
+        state.selectedSq = null;
+        state.hintMove = null;
+        updateCheckStatus();
+        renderBoard();
+        renderPlayerBars();
+        if (animate && clamped > 0) playSound('move');
+
+        const statusEl = document.getElementById('replay-status');
+        if (statusEl) {
+          const totalMoves = Math.max(0, frames.length - 1);
+          statusEl.textContent = clamped === 0
+            ? `Start (0 / ${totalMoves})`
+            : `Move ${clamped} / ${totalMoves}${f.label ? ' · ' + f.label : ''}`;
+        }
+        const playBtn = document.getElementById('btn-replay-play');
+        if (playBtn) playBtn.textContent = state.replay.playing ? '⏸' : '▶';
+      }
+
+      function scheduleReplayTick() {
+        if (state.replay.timer) {
+          clearTimeout(state.replay.timer);
+          state.replay.timer = null;
+        }
+        if (!state.replay.active || !state.replay.playing) return;
+        const delay = REPLAY_SPEEDS[state.replay.speedIdx].ms;
+        state.replay.timer = setTimeout(() => {
+          if (!state.replay.active || !state.replay.playing) return;
+          if (state.replay.index < state.matchFrames.length - 1) {
+            renderReplayFrame(state.replay.index + 1, true);
+            scheduleReplayTick();
+          } else {
+            state.replay.playing = false;
+            const playBtn = document.getElementById('btn-replay-play');
+            if (playBtn) playBtn.textContent = '▶';
+            showToast('Replay finished!');
+          }
+        }, delay);
+      }
+
+      function startMatchReplay() {
+        if (!state.matchFrames || state.matchFrames.length <= 1) {
+          showToast('Play at least 1 move first to watch a replay!');
+          return;
+        }
+        if (!state.replay.active) {
+          state.replay.savedLive = {
+            board: cloneBoard(state.board),
+            turn: state.turn,
+            lastMove: state.lastMove ? { from: { ...state.lastMove.from }, to: { ...state.lastMove.to } } : null
+          };
+        }
+        const endModal = document.getElementById('end-modal');
+        if (endModal) endModal.classList.add('hidden');
+        state.replay.active = true;
+        state.replay.playing = true;
+        const bar = document.getElementById('replay-bar');
+        if (bar) bar.classList.remove('hidden');
+        renderReplayFrame(0, false);
+        scheduleReplayTick();
+      }
+
+      function stopMatchReplay(skipRestore = false) {
+        if (state.replay.timer) {
+          clearTimeout(state.replay.timer);
+          state.replay.timer = null;
+        }
+        const wasActive = state.replay.active;
+        state.replay.active = false;
+        state.replay.playing = false;
+        const bar = document.getElementById('replay-bar');
+        if (bar) bar.classList.add('hidden');
+        if (wasActive && !skipRestore && state.replay.savedLive) {
+          state.board = cloneBoard(state.replay.savedLive.board);
+          state.turn = state.replay.savedLive.turn;
+          state.lastMove = state.replay.savedLive.lastMove;
+          state.replay.savedLive = null;
+          updateCheckStatus();
+          renderAll();
+        } else {
+          state.replay.savedLive = null;
+        }
+      }
+
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        if (state.replay.active) stopMatchReplay(false);
+        else startMatchReplay();
+      });
+      document.getElementById('fs-replay').addEventListener('click', () => {
+        if (state.replay.active) stopMatchReplay(false);
+        else startMatchReplay();
+      });
+      document.getElementById('end-btn-replay').addEventListener('click', startMatchReplay);
+      document.getElementById('btn-replay-start').addEventListener('click', () => {
+        state.replay.playing = false;
+        if (state.replay.timer) clearTimeout(state.replay.timer);
+        renderReplayFrame(0, false);
+      });
+      document.getElementById('btn-replay-prev').addEventListener('click', () => {
+        state.replay.playing = false;
+        if (state.replay.timer) clearTimeout(state.replay.timer);
+        renderReplayFrame(state.replay.index - 1, false);
+      });
+      document.getElementById('btn-replay-next').addEventListener('click', () => {
+        state.replay.playing = false;
+        if (state.replay.timer) clearTimeout(state.replay.timer);
+        renderReplayFrame(state.replay.index + 1, true);
+      });
+      document.getElementById('btn-replay-end').addEventListener('click', () => {
+        state.replay.playing = false;
+        if (state.replay.timer) clearTimeout(state.replay.timer);
+        renderReplayFrame(state.matchFrames.length - 1, false);
+      });
+      document.getElementById('btn-replay-play').addEventListener('click', () => {
+        if (!state.replay.active) return;
+        if (state.replay.playing) {
+          state.replay.playing = false;
+          if (state.replay.timer) clearTimeout(state.replay.timer);
+          document.getElementById('btn-replay-play').textContent = '▶';
+        } else {
+          if (state.replay.index >= state.matchFrames.length - 1) {
+            renderReplayFrame(0, false);
+          }
+          state.replay.playing = true;
+          document.getElementById('btn-replay-play').textContent = '⏸';
+          scheduleReplayTick();
+        }
+      });
+      document.getElementById('btn-replay-speed').addEventListener('click', () => {
+        state.replay.speedIdx = (state.replay.speedIdx + 1) % REPLAY_SPEEDS.length;
+        document.getElementById('btn-replay-speed').textContent = REPLAY_SPEEDS[state.replay.speedIdx].label;
+        if (state.replay.playing) scheduleReplayTick();
+      });
+      document.getElementById('btn-replay-exit').addEventListener('click', () => stopMatchReplay(false));
 
       // Keyboard Shortcuts
       window.addEventListener('keydown', e => {
@@ -4446,6 +6696,8 @@
           flipBoard();
         } else if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.metaKey) {
           requestHint();
+        } else if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && state.fullscreen) {
+          toggleFsChat();
         } else if (e.key.toLowerCase() === 'z' && !e.ctrlKey && !e.metaKey) {
           setFullscreen(!state.fullscreen);
         } else if (e.key === 'Escape') {
@@ -4467,6 +6719,7 @@
       const initParsed = parseFEN(STANDARD_FEN);
       state.board = initParsed.board;
       state.turn = initParsed.turn;
+      resetMatchFrames();
       initSparePieces();
       applyTheme('green', true);
       try {
@@ -4479,6 +6732,10 @@
           } else if (saved.theme && THEMES[saved.theme]) {
             applyTheme(saved.theme, true);
           }
+          if (saved.uiStyle) applyUiStyle(saved.uiStyle, true, false);
+          if (saved.bgStyle === 'custom' && saved.customBg) applyCustomBackground(saved.customBg, true);
+          else if (saved.bgStyle) applyBackground(saved.bgStyle, true);
+          if (typeof saved.boardRadius === 'number') applyBoardRadius(saved.boardRadius, true);
           if (saved.pieceSet) applyPieceSet(saved.pieceSet, true);
           if (saved.pieceSkin) applyPieceSkin(saved.pieceSkin, true);
           if (saved.pieceSize) applyPieceSize(saved.pieceSize, true);
